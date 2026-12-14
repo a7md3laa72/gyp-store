@@ -671,6 +671,17 @@
       text-align: left;
     }
 
+
+    /* Prevent Arabic descender clipping (ر، ي، ع، ج، ن) on gradient-clipped text */
+    .bg-clip-text, .brand-store-shimmer {
+      padding-bottom: 0.16em;
+      padding-top: 0.05em;
+      display: inline-block;
+    }
+    .block.bg-clip-text {
+      display: block;
+    }
+
   </style>
 </head>
 <body class="min-h-screen pb-20 md:pb-0 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
@@ -687,7 +698,7 @@
                  alt="شعار GYP STORE" class="h-full w-full object-contain" />
           </div>
         </div>
-        <div class="leading-tight">
+        <div class="leading-snug">
           <div class="brand-title-text text-base font-black tracking-wide text-white" dir="ltr">
             <span>GYP</span><span class="brand-store-shimmer">STORE</span>
           </div>
@@ -750,9 +761,9 @@
             <!-- Right Copy Column -->
             <div class="lg:col-span-7 text-center lg:text-right">
 
-              <h1 class="text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-[52px]">
+              <h1 class="text-4xl font-black leading-[1.32] tracking-tight text-white sm:text-5xl lg:text-[52px]">
                 احسم معركتك بثقة
-                <span class="block bg-gradient-to-l from-cyan-400 via-sky-200 to-rose-400 bg-clip-text text-transparent mt-4">
+                <span class="block bg-gradient-to-l from-cyan-400 via-sky-200 to-rose-400 bg-clip-text text-transparent mt-3 pb-2.5 pt-1 leading-[1.42]">
                   مع GYP STORE أنت في الصدارة
                 </span>
               </h1>
