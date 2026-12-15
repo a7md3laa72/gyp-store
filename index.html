@@ -2382,11 +2382,11 @@
         const cfg = SERVICE_CONFIG[serviceKey];
         if (MIXED_SERVICES.has(serviceKey)) {
           if (timing === 'gahfala') {
-            return { min: 1, max: 20, presets: [1, 5, 10, 20] };
+            return { min: 0.5, max: 20, step: 0.5, presets: [0.5, 1, 5, 10, 20] };
           }
-          return { min: 1, max: 100, presets: [1, 5, 10, 20, 50, 100] };
+          return { min: 0.5, max: 100, step: 0.5, presets: [0.5, 1, 5, 10, 20, 50, 100] };
         }
-        return { min: cfg.min, max: cfg.max, presets: cfg.presets };
+        return { min: cfg.min, max: cfg.max, step: 1, presets: cfg.presets };
       }
 
       const FAQS = [
@@ -2673,8 +2673,8 @@
             ? `${+(totalK / 1000).toFixed(2)}M ${isEn() ? 'Home Pop' : 'شعبية منزل'}`
             : `${totalK}K ${isEn() ? 'Home Pop' : 'شعبية منزل'}`;
         } else if (serviceKey === 'mixed45' || serviceKey === 'personal50' || serviceKey === 'anylevel') {
-          const totalK = qty * 100;
-          qtyLabel = totalK >= 1000 ? `${(totalK / 1000).toFixed(totalK % 1000 === 0 ? 0 : 1)}M ${isEn() ? 'Pop' : 'شعبية'}` : `${totalK}K ${isEn() ? 'Pop' : 'شعبية'}`;
+          const totalK = Math.round(qty * 100);
+          qtyLabel = totalK >= 1000 ? `${+(totalK / 1000).toFixed(2)}M ${isEn() ? 'Pop' : 'شعبية'}` : `${totalK}K ${isEn() ? 'Pop' : 'شعبية'}`;
         } else {
           const uSing = cfg.unitSingular === 'كارت' ? (isEn() ? 'Card' : 'كارت') : (cfg.unitSingular === 'هيلي' ? (isEn() ? 'Heli' : 'هيلي') : (isEn() ? 'Pack' : cfg.unitSingular)); const uPlur = cfg.unitPlural === 'كروت' ? (isEn() ? 'Cards' : 'كروت') : (cfg.unitPlural === 'هيلي' ? (isEn() ? 'Helis' : 'هيلي') : (isEn() ? 'Packs' : cfg.unitPlural)); qtyLabel = `${qty} ${qty === 1 ? uSing : uPlur}`;
         }
@@ -2865,7 +2865,7 @@
 
                   <!-- Range Slider / Wheel -->
                   <div>
-                    <input type="range" data-pkg-slider="${pkg.id}" min="${limits.min}" max="${limits.max}" step="1" value="${sel.qty}" class="w-full" />
+                    <input type="range" data-pkg-slider="${pkg.id}" min="${limits.min}" max="${limits.max}" step="${limits.step}" value="${sel.qty}" class="w-full" />
                   </div>
 
                   <!-- Quick Presets -->
@@ -2944,9 +2944,11 @@
           btn.addEventListener('click', () => {
             const id = btn.dataset.pkgDec;
             const pkg = MASTER_PACKAGES.find(p => p.id === id);
-            const cfg = SERVICE_CONFIG[pkg.serviceKey];
-            if (state.cardSelections[id].qty > cfg.min) {
-              state.cardSelections[id].qty -= 1;
+            const sel = state.cardSelections[id];
+            const activeTiming = (state.category === 'gahfala' && pkg.supportsGahfala && !sel._userToggled) ? 'gahfala' : sel.timing;
+            const limits = getServiceLimits(pkg.serviceKey, activeTiming);
+            if (sel.qty > limits.min) {
+              sel.qty = +(Math.max(limits.min, sel.qty - limits.step)).toFixed(2);
               renderPackages();
             }
           });
@@ -2959,7 +2961,7 @@
             const activeTiming = (state.category === 'gahfala' && pkg.supportsGahfala && !sel._userToggled) ? 'gahfala' : sel.timing;
             const limits = getServiceLimits(pkg.serviceKey, activeTiming);
             if (sel.qty < limits.max) {
-              sel.qty += 1;
+              sel.qty = +(Math.min(limits.max, sel.qty + limits.step)).toFixed(2);
               renderPackages();
             }
           });
@@ -3053,6 +3055,7 @@
         const slider = document.getElementById('qty-slider');
         slider.min = limits.min;
         slider.max = limits.max;
+        slider.step = limits.step;
         slider.value = state.qty;
 
         if (state.service === 'chicken') {
@@ -3066,7 +3069,7 @@
             document.getElementById('slider-min-label').textContent = '50K';
             document.getElementById('slider-max-label').textContent = '5M';
           } else if (MIXED_SERVICES.has(state.service)) {
-            document.getElementById('slider-min-label').textContent = '100K';
+            document.getElementById('slider-min-label').textContent = '50K';
             document.getElementById('slider-max-label').textContent = `${(limits.max * 100) / 1000}M`;
           } else {
             document.getElementById('slider-min-label').textContent = `${limits.min} ${cfg.unitSingular}`;
@@ -3078,8 +3081,8 @@
               ? `${+(totalK / 1000).toFixed(2)}M ${isEn() ? 'Home Pop' : 'شعبية منزل'}`
               : `${totalK}K ${isEn() ? 'Home Pop' : 'شعبية منزل'}`;
           } else if (state.service === 'mixed45' || state.service === 'personal50' || state.service === 'anylevel') {
-            const totalK = state.qty * 100;
-            document.getElementById('qty-display').textContent = totalK >= 1000 ? `${(totalK / 1000).toFixed(totalK % 1000 === 0 ? 0 : 1)}M شعبية` : `${totalK}K شعبية`;
+            const totalK = Math.round(state.qty * 100);
+            document.getElementById('qty-display').textContent = totalK >= 1000 ? `${+(totalK / 1000).toFixed(2)}M ${isEn() ? 'Pop' : 'شعبية'}` : `${totalK}K ${isEn() ? 'Pop' : 'شعبية'}`;
           } else {
             document.getElementById('qty-display').textContent = `${state.qty} ${state.qty === 1 ? cfg.unitSingular : cfg.unitPlural}`;
           }
@@ -3327,9 +3330,9 @@
       });
       document.getElementById('qty-dec').addEventListener('click', () => {
         state.customUcTier = null;
-        const cfg = SERVICE_CONFIG[state.service];
-        if (state.qty > cfg.min) {
-          state.qty -= 1;
+        const limits = getServiceLimits(state.service, state.timing);
+        if (state.qty > limits.min) {
+          state.qty = +(Math.max(limits.min, state.qty - limits.step)).toFixed(2);
           renderCalculator();
         }
       });
@@ -3337,7 +3340,7 @@
         state.customUcTier = null;
         const limits = getServiceLimits(state.service, state.timing);
         if (state.qty < limits.max) {
-          state.qty += 1;
+          state.qty = +(Math.min(limits.max, state.qty + limits.step)).toFixed(2);
           renderCalculator();
         }
       });
