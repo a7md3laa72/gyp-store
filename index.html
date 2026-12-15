@@ -97,7 +97,48 @@
       box-shadow: 0 8px 24px rgba(255, 59, 92, 0.38);
     }
     input[type="range"] {
-      accent-color: #00e5ff;
+      -webkit-appearance: none;
+      appearance: none;
+      accent-color: #0284c7;
+      height: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.25), rgba(56, 189, 248, 0.35));
+      outline: none;
+      touch-action: none;
+      cursor: grab;
+    }
+    input[type="range"]:active {
+      cursor: grabbing;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.45);
+      cursor: grab;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.22), 0 2px 12px rgba(2, 132, 199, 0.55);
+    }
+    input[type="range"]:active::-webkit-slider-thumb {
+      cursor: grabbing;
+      transform: scale(1.18);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.45);
+      cursor: grab;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
     .toast-enter {
       animation: toastSlide 0.25s ease forwards;
@@ -1025,9 +1066,9 @@
             <!-- Right Copy Column -->
             <div class="lg:col-span-7 text-center lg:text-right">
 
-              <h1 class="text-4xl font-black leading-[1.32] tracking-tight text-white sm:text-5xl lg:text-[52px]">
+              <h1 class="text-3xl font-black leading-[1.28] tracking-tight text-white sm:text-4xl lg:text-[46px]">
                 احسم معركتك بثقة
-                <span class="block bg-gradient-to-l from-cyan-400 via-sky-200 to-rose-400 bg-clip-text text-transparent mt-3 pb-2.5 pt-1 leading-[1.42]">
+                <span class="block bg-gradient-to-l from-cyan-400 via-sky-200 to-rose-400 bg-clip-text text-transparent mt-2.5 pb-2 pt-0.5 text-2xl sm:text-3xl lg:text-[34px] xl:text-[38px] lg:whitespace-nowrap leading-[1.38]">
                   مع GYP STORE أنت في الصدارة
                 </span>
               </h1>
@@ -2263,10 +2304,23 @@
         }
       };
 
+
+      const MIXED_SERVICES = new Set(['mixed45', 'personal50', 'anylevel']);
+      function getServiceLimits(serviceKey, timing) {
+        const cfg = SERVICE_CONFIG[serviceKey];
+        if (MIXED_SERVICES.has(serviceKey)) {
+          if (timing === 'gahfala') {
+            return { min: 1, max: 20, presets: [1, 5, 10, 20] };
+          }
+          return { min: 1, max: 100, presets: [1, 5, 10, 20, 50, 100] };
+        }
+        return { min: cfg.min, max: cfg.max, presets: cfg.presets };
+      }
+
       const FAQS = [
         {
           q: 'كم يستغرق تنفيذ طلب الشعبية؟',
-          a: 'طلبات الكروت 50K الجاهزة يتم تنفيذها خلال دقائق، وطلبات المتفرقات الفورية تستغرق عادة من 15 دقيقة إلى ساعة. أما طلبات الفراخ (من حسابات Level +45 بحد أقصى 100K يومياً) فتستغرق عادة من ساعة إلى 5 ساعات وربما تزيد حسب الكمية المطلوبة، ويُغلق باب استقبالها قبل انتهاء الجولة بست ساعات. وبالنسبة لجحفلة المتفرقات فتكون في آخر 30 دقيقة من المعركة، وآخر موعد لتأكيد حجز الجحفلة قبل نهاية الجولة بساعة على أقصى تقدير.'
+          a: 'طلبات الكروت 50K الجاهزة يتم تنفيذها خلال دقائق، وطلبات المتفرقات الفورية تستغرق عادة من 15 دقيقة إلى ساعة. أما طلبات الفراخ (من حسابات Level +45 بحد أقصى 80K يومياً) فتستغرق عادة من ساعة إلى 5 ساعات وربما تزيد حسب الكمية المطلوبة، ويُغلق باب استقبالها قبل انتهاء الجولة بست ساعات. وبالنسبة لجحفلة المتفرقات فتكون في آخر 30 دقيقة من المعركة، وآخر موعد لتأكيد حجز الجحفلة قبل نهاية الجولة بساعة على أقصى تقدير.'
         },
         {
           q: 'هل يوجد ضمان ضد سحب الشعبية؟',
@@ -2615,11 +2669,14 @@
           const sel = state.cardSelections[pkg.id];
           // If user filtered by gahfala tab, default card timing to gahfala if supported
           const activeTiming = (state.category === 'gahfala' && pkg.supportsGahfala && !sel._userToggled) ? 'gahfala' : sel.timing;
+          const limits = getServiceLimits(pkg.serviceKey, activeTiming);
+          if (sel.qty > limits.max) sel.qty = limits.max;
+          if (sel.qty < limits.min) sel.qty = limits.min;
           const res = computeFor(pkg.serviceKey, activeTiming, sel.qty, state.currency);
           const isOpen = state.openPkgId === pkg.id;
           const isGahfala = activeTiming === 'gahfala';
 
-          const presetBtnsHtml = cfg.presets.map(val => {
+          const presetBtnsHtml = limits.presets.map(val => {
             const label = pkg.serviceKey === 'chicken'
               ? `${cfg.stepsK[val]}K`
               : (pkg.serviceKey === 'mixed45' || pkg.serviceKey === 'personal50' || pkg.serviceKey === 'anylevel')
@@ -2665,8 +2722,8 @@
                 <!-- Summary Bar + Toggle Quantity Selector Button -->
                 <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-3.5">
                   <div>
-                    <div class="text-[11px] font-bold text-slate-400">${res.qtyLabel}</div>
-                    <div class="text-xl sm:text-2xl font-black ${isGahfala ? 'text-rose-600' : 'text-sky-600'}">${res.mainPrice}</div>
+                    <div data-pkg-summary-qty="${pkg.id}" class="text-[11px] font-bold text-slate-400">${res.qtyLabel}</div>
+                    <div data-pkg-summary-price="${pkg.id}" class="text-xl sm:text-2xl font-black ${isGahfala ? 'text-rose-600' : 'text-sky-600'}">${res.mainPrice}</div>
                   </div>
                   <button type="button" data-toggle-pkg="${pkg.id}"
                           class="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold transition ${
@@ -2706,8 +2763,8 @@
                       <i data-lucide="minus" class="h-4 w-4"></i>
                     </button>
                     <div class="text-center">
-                      <div class="text-lg font-black text-slate-900">${res.qtyLabel}</div>
-                      <div class="text-[11px] font-bold text-sky-600">${res.pointsText}</div>
+                      <div data-pkg-step-qty="${pkg.id}" class="text-lg font-black text-slate-900">${res.qtyLabel}</div>
+                      <div data-pkg-step-pts="${pkg.id}" class="text-[11px] font-bold text-sky-600">${res.pointsText}</div>
                     </div>
                     <button type="button" data-pkg-inc="${pkg.id}" aria-label="زيادة"
                             class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-800 hover:border-sky-500 transition">
@@ -2717,7 +2774,7 @@
 
                   <!-- Range Slider / Wheel -->
                   <div>
-                    <input type="range" data-pkg-slider="${pkg.id}" min="${cfg.min}" max="${cfg.max}" step="1" value="${sel.qty}" class="w-full cursor-pointer" />
+                    <input type="range" data-pkg-slider="${pkg.id}" min="${limits.min}" max="${limits.max}" step="1" value="${sel.qty}" class="w-full" />
                   </div>
 
                   <!-- Quick Presets -->
@@ -2726,8 +2783,8 @@
                   <!-- Alt Price & Direct Checkout CTA -->
                   <div class="flex flex-col gap-2 border-t border-slate-200 pt-3">
                     <div class="flex items-center justify-between text-xs">
-                      <span class="text-slate-400">${res.altText}</span>
-                      <span class="font-black ${isGahfala ? 'text-rose-600' : 'text-sky-600'}">${res.mainPrice}</span>
+                      <span data-pkg-alt="${pkg.id}" class="text-slate-400">${res.altText}</span>
+                      <span data-pkg-footer-price="${pkg.id}" class="font-black ${isGahfala ? 'text-rose-600' : 'text-sky-600'}">${res.mainPrice}</span>
                     </div>
                     <button type="button" data-pkg-order="${pkg.id}"
                             class="flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-black text-white ${isGahfala ? 'btn-gahfala' : 'btn-primary'}">
@@ -2760,12 +2817,34 @@
           });
         });
 
-        // Bind inline slider
+        // Bind inline slider (smooth in-place DOM update without rebuilding grid during drag)
         grid.querySelectorAll('[data-pkg-slider]').forEach(inp => {
           inp.addEventListener('input', () => {
             const id = inp.dataset.pkgSlider;
-            state.cardSelections[id].qty = Number(inp.value);
-            renderPackages();
+            const pkg = MASTER_PACKAGES.find(p => p.id === id);
+            if (!pkg) return;
+            const sel = state.cardSelections[id];
+            sel.qty = Number(inp.value);
+            const activeTiming = (state.category === 'gahfala' && pkg.supportsGahfala && !sel._userToggled) ? 'gahfala' : sel.timing;
+            const res = computeFor(pkg.serviceKey, activeTiming, sel.qty, state.currency);
+            const q1 = grid.querySelector(`[data-pkg-summary-qty="${id}"]`);
+            const p1 = grid.querySelector(`[data-pkg-summary-price="${id}"]`);
+            const q2 = grid.querySelector(`[data-pkg-step-qty="${id}"]`);
+            const pt = grid.querySelector(`[data-pkg-step-pts="${id}"]`);
+            const al = grid.querySelector(`[data-pkg-alt="${id}"]`);
+            const p2 = grid.querySelector(`[data-pkg-footer-price="${id}"]`);
+            if (q1) q1.textContent = res.qtyLabel;
+            if (p1) p1.textContent = res.mainPrice;
+            if (q2) q2.textContent = res.qtyLabel;
+            if (pt) pt.textContent = res.pointsText;
+            if (al) al.textContent = res.altText;
+            if (p2) p2.textContent = res.mainPrice;
+            grid.querySelectorAll(`[data-pkg-preset="${id}"]`).forEach(btn => {
+              const isAct = Number(btn.dataset.val) === sel.qty;
+              btn.className = 'rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ' + (
+                isAct ? 'border-sky-500 bg-sky-600 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-sky-400'
+              );
+            });
           });
         });
 
@@ -2785,9 +2864,11 @@
           btn.addEventListener('click', () => {
             const id = btn.dataset.pkgInc;
             const pkg = MASTER_PACKAGES.find(p => p.id === id);
-            const cfg = SERVICE_CONFIG[pkg.serviceKey];
-            if (state.cardSelections[id].qty < cfg.max) {
-              state.cardSelections[id].qty += 1;
+            const sel = state.cardSelections[id];
+            const activeTiming = (state.category === 'gahfala' && pkg.supportsGahfala && !sel._userToggled) ? 'gahfala' : sel.timing;
+            const limits = getServiceLimits(pkg.serviceKey, activeTiming);
+            if (sel.qty < limits.max) {
+              sel.qty += 1;
               renderPackages();
             }
           });
@@ -2848,8 +2929,9 @@
 
       function renderCalculator() {
         const cfg = SERVICE_CONFIG[state.service];
-        if (state.qty < cfg.min) state.qty = cfg.min;
-        if (state.qty > cfg.max) state.qty = cfg.max;
+        const limits = getServiceLimits(state.service, state.timing);
+        if (state.qty < limits.min) state.qty = limits.min;
+        if (state.qty > limits.max) state.qty = limits.max;
 
         document.getElementById('service-level-badge').textContent = tr(cfg.levelBadge);
 
@@ -2878,8 +2960,8 @@
         }
 
         const slider = document.getElementById('qty-slider');
-        slider.min = cfg.min;
-        slider.max = cfg.max;
+        slider.min = limits.min;
+        slider.max = limits.max;
         slider.value = state.qty;
 
         if (state.service === 'chicken') {
@@ -2889,8 +2971,13 @@
           document.getElementById('qty-display').textContent = `${chkK}K فراخ`;
           document.getElementById('pop-total-display').textContent = 'إجمالي: ' + formatPoints(chkK * 1000);
         } else {
-          document.getElementById('slider-min-label').textContent = `${cfg.min} ${cfg.unitSingular}`;
-          document.getElementById('slider-max-label').textContent = `${cfg.max} ${cfg.unitPlural}`;
+          if (MIXED_SERVICES.has(state.service)) {
+            document.getElementById('slider-min-label').textContent = '100K';
+            document.getElementById('slider-max-label').textContent = `${(limits.max * 100) / 1000}M`;
+          } else {
+            document.getElementById('slider-min-label').textContent = `${limits.min} ${cfg.unitSingular}`;
+            document.getElementById('slider-max-label').textContent = `${limits.max} ${cfg.unitPlural}`;
+          }
           if (state.service === 'mixed45' || state.service === 'personal50' || state.service === 'anylevel') {
             const totalK = state.qty * 100;
             document.getElementById('qty-display').textContent = totalK >= 1000 ? `${(totalK / 1000).toFixed(totalK % 1000 === 0 ? 0 : 1)}M شعبية` : `${totalK}K شعبية`;
@@ -2901,7 +2988,7 @@
         }
 
         const presetsEl = document.getElementById('qty-presets');
-        presetsEl.innerHTML = cfg.presets.map(val => {
+        presetsEl.innerHTML = limits.presets.map(val => {
           const label = state.service === 'chicken'
             ? `${cfg.stepsK[val]}K`
             : (state.service === 'mixed45' || state.service === 'personal50' || state.service === 'anylevel')
@@ -3106,8 +3193,8 @@
       });
       document.getElementById('qty-inc').addEventListener('click', () => {
         state.customUcTier = null;
-        const cfg = SERVICE_CONFIG[state.service];
-        if (state.qty < cfg.max) {
+        const limits = getServiceLimits(state.service, state.timing);
+        if (state.qty < limits.max) {
           state.qty += 1;
           renderCalculator();
         }
