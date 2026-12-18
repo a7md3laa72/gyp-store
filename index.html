@@ -1149,7 +1149,7 @@
                    alt="متفرقات شعبية ببجي" class="anim-moto h-full w-full object-cover transition duration-300 group-hover:scale-110" />
             </div>
             <div class="text-sm font-black text-slate-900">متفرقات</div>
-            <div class="mt-0.5 text-[11px] font-bold text-amber-600">فوري • جحفلة • +50 / +45 / أي Level</div>
+            <div class="mt-0.5 text-[11px] font-bold text-amber-600">فوري • جحفلة • +50 / +45 / Level +30</div>
           </button>
 
           <!-- 3. Helicopter 125K -->
@@ -1290,7 +1290,7 @@
 
       <!-- Mixed Category Clarification Banner -->
       <div id="mixed-cat-note" class="mt-3 hidden rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs font-bold text-amber-800">
-        اضغط على أي باقة متفرقات أدناه لتحديد <strong class="text-slate-900">التوقيت (⚡ فوري أو 🔥 جحفلة آخر 30 دقيقة)</strong> والكمية مباشرة من داخل الباقة. باقات «أي Level (+30)» تكون <strong class="text-rose-600">بدون ضمان سحب</strong>.
+        اضغط على أي باقة متفرقات أدناه لتحديد <strong class="text-slate-900">التوقيت (⚡ فوري أو 🔥 جحفلة آخر 30 دقيقة)</strong> والكمية مباشرة من داخل الباقة. باقات «Level (+30)» تكون <strong class="text-rose-600">بدون ضمان سحب</strong>.
       </div>
 
       <!-- Cards Grid -->
@@ -1361,7 +1361,8 @@
           </div>
 
           <div class="grid grid-cols-1 gap-5 md:grid-cols-12 items-center">
-            <div class="md:col-span-7 space-y-4">
+            <div id="chk-left-col" class="md:col-span-7 space-y-4">
+              <div id="chk-standard-controls" class="space-y-4">
               <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 border border-slate-200 p-3.5">
                 <button type="button" id="chk-inline-dec" aria-label="تقليل كمية الفراخ"
                         class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-800 hover:border-orange-500 hover:text-orange-600 transition">
@@ -1387,6 +1388,7 @@
               </div>
 
               <div id="chicken-tiers-grid" class="flex flex-wrap gap-2"></div>
+              </div>
 
               <div id="chk-uc-packages-box" class="rounded-xl border border-amber-200 bg-amber-50/70 p-3">
                 <div class="flex items-center justify-between gap-2 text-xs font-extrabold text-amber-800">
@@ -1394,10 +1396,14 @@
                   <span class="text-[10px] font-bold text-amber-600">اضغط للطلب فوراً</span>
                 </div>
                 <div id="chk-uc-chips" class="mt-2 flex flex-wrap gap-1.5"></div>
+                <button type="button" id="chk-uc-back-btn"
+                        class="hidden mt-3 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700 hover:border-sky-500 hover:text-sky-700 transition">
+                  <span>↩️ العودة لاختيار الكمية كاش / USDT</span>
+                </button>
               </div>
             </div>
 
-            <div class="md:col-span-5 rounded-2xl border border-orange-200 bg-orange-50/50 p-5 text-center">
+            <div id="chk-inline-summary-box" class="md:col-span-5 rounded-2xl border border-orange-200 bg-orange-50/50 p-5 text-center">
               <div class="text-xs font-bold text-slate-500">السعر الإجمالي للفراخ</div>
               <div id="chk-inline-price" class="mt-1 text-3xl font-black text-orange-600">0.5 USDT</div>
               <div id="chk-inline-alt" class="mt-1 text-xs text-slate-500">ما يعادل تقريباً 10 ر.س أو 125 ج.م</div>
@@ -1515,10 +1521,10 @@
                 </button>
                 <button type="button" data-service="heli" class="srv-btn rounded-xl border p-3 text-right transition">
                   <div class="text-xs font-extrabold">مروحيات 125K</div>
-                  <div class="mt-0.5 text-[11px] opacity-75">هيلي فوري/جحفلة</div>
+                  <div class="mt-0.5 text-[11px] opacity-75">مروحية فوري/جحفلة</div>
                 </button>
                 <button type="button" data-service="anylevel" class="srv-btn rounded-xl border p-3 text-right transition">
-                  <div class="text-xs font-extrabold">أي Level (+30)</div>
+                  <div class="text-xs font-extrabold">متفرقات اقتصادي (Level +30)</div>
                   <div class="mt-0.5 text-[11px] opacity-75">الأوفر • بدون ضمان</div>
                 </button>
                 <button type="button" data-service="chicken" class="srv-btn rounded-xl border p-3 text-right transition">
@@ -1553,32 +1559,50 @@
                 <span>تنبيه الجحفلة: آخر موعد لاستقبال وتأكيد طلبات الجحفلة قبل انتهاء الجولة بساعة واحدة.</span>
               </div>
 
-              <!-- Quantity Display & Stepper -->
-              <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 border border-slate-200 p-3.5">
-                <button type="button" id="qty-dec" aria-label="تقليل الكمية"
-                        class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-slate-100 text-slate-900 hover:border-cyan-400 hover:text-sky-700 transition">
-                  <i data-lucide="minus" class="h-4 w-4"></i>
-                </button>
-                <div class="text-center">
-                  <div id="qty-display" class="text-xl font-black text-slate-900">2 كروت</div>
-                  <div id="pop-total-display" class="text-xs font-bold text-sky-600">إجمالي: 100,000 شعبية</div>
-                </div>
-                <button type="button" id="qty-inc" aria-label="زيادة الكمية"
-                        class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-slate-100 text-slate-900 hover:border-cyan-400 hover:text-sky-700 transition">
-                  <i data-lucide="plus" class="h-4 w-4"></i>
-                </button>
-              </div>
-
-              <div class="mt-4">
-                <input id="qty-slider" type="range" min="1" max="25" step="1" value="2" class="w-full cursor-pointer" />
-                <div class="mt-1 flex justify-between text-[11px] text-slate-500">
-                  <span id="slider-min-label">1 كارت</span>
-                  <span id="slider-max-label">25 كارت</span>
+              <!-- Active Ready-Made UC Package Banner (replaces slider when UC package is selected) -->
+              <div id="calc-uc-active-banner" class="hidden mb-3 rounded-xl border-2 border-amber-400 bg-amber-50 p-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[11px] font-extrabold text-amber-700" id="calc-uc-active-kicker">🪙 باقة شدات جاهزة مفعّلة</div>
+                    <div class="mt-0.5 text-base font-black text-slate-900" id="calc-uc-active-title">1 كارت = 325 UC</div>
+                    <div class="text-xs font-bold text-amber-700" id="calc-uc-active-points">50,000 شعبية (1 كارت)</div>
+                  </div>
+                  <button type="button" id="calc-uc-undo-btn"
+                          class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-extrabold text-slate-800 shadow-sm hover:border-rose-400 hover:text-rose-600 transition">
+                    <span id="calc-uc-undo-label">↩️ تراجع / العودة للكميات العادية</span>
+                  </button>
                 </div>
               </div>
 
-              <!-- Quick Presets -->
-              <div id="qty-presets" class="mt-3 flex flex-wrap gap-2"></div>
+              <!-- Standard Quantity Controls (hidden when a ready-made UC package is active) -->
+              <div id="calc-standard-qty-controls">
+                <!-- Quantity Display & Stepper -->
+                <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+                  <button type="button" id="qty-dec" aria-label="تقليل الكمية"
+                          class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-slate-100 text-slate-900 hover:border-cyan-400 hover:text-sky-700 transition">
+                    <i data-lucide="minus" class="h-4 w-4"></i>
+                  </button>
+                  <div class="text-center">
+                    <div id="qty-display" class="text-xl font-black text-slate-900">2 كروت</div>
+                    <div id="pop-total-display" class="text-xs font-bold text-sky-600">إجمالي: 100,000 شعبية</div>
+                  </div>
+                  <button type="button" id="qty-inc" aria-label="زيادة الكمية"
+                          class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-slate-100 text-slate-900 hover:border-cyan-400 hover:text-sky-700 transition">
+                    <i data-lucide="plus" class="h-4 w-4"></i>
+                  </button>
+                </div>
+
+                <div class="mt-4">
+                  <input id="qty-slider" type="range" min="1" max="25" step="1" value="2" class="w-full cursor-pointer" />
+                  <div class="mt-1 flex justify-between text-[11px] text-slate-500">
+                    <span id="slider-min-label">1 كارت</span>
+                    <span id="slider-max-label">25 كارت</span>
+                  </div>
+                </div>
+
+                <!-- Quick Presets -->
+                <div id="qty-presets" class="mt-3 flex flex-wrap gap-2"></div>
+              </div>
 
               <!-- Ready-made UC Code Packages for Active Service & Timing -->
               <div id="calc-uc-packages-wrap" class="hidden mt-4 rounded-xl border border-amber-200 bg-amber-50/70 p-3">
@@ -1653,7 +1677,7 @@
                 <div id="summary-price" class="mt-1 text-3xl font-black tracking-tight text-sky-700">9 USDT</div>
                 <div id="summary-alt-price" class="mt-1 text-xs text-slate-500">ما يعادل تقريباً 44 ر.س أو 430 ج.م</div>
                 <div id="anylevel-note" class="mt-2 hidden rounded-lg bg-amber-500/10 border border-amber-500/35 px-2.5 py-1.5 text-[11px] text-amber-700">
-                  تنبيه: باقة «أي Level (+30)» اقتصادية وتُرسل بدون ضمان سحب.
+                  تنبيه: باقة «Level +30» اقتصادية وتُرسل بدون ضمان سحب.
                 </div>
                 <div id="chicken-note" class="mt-2 hidden rounded-lg bg-orange-500/10 border border-orange-500/35 px-2.5 py-1.5 text-[11px] text-orange-700">
                   دعم الفراخ من حسابات Level +45 (من 5K حتى 80K يومياً)، ويُغلق باب استقبال طلبات الفراخ قبل انتهاء الجولة بـ 6 ساعات.
@@ -1864,7 +1888,7 @@
               <i data-lucide="check-circle-2" class="h-5 w-5 shrink-0 text-emerald-400 mt-0.5"></i>
               <div>
                 <div class="font-bold text-slate-900">ضمان التزام الـ Level والتعويض الفوري</div>
-                <div class="text-xs text-slate-500">في حال وصول أي جزء من الشعبية من حسابات بمستوى (Level) أقل من المتفق عليه وتعرضت تلك الكمية للسحب، يلتزم متجر GYP STORE بتعويضك فوراً بنفس الكمية المسحوبة. (باقات «أي Level +30» تكون بدون ضمان سحب).</div>
+                <div class="text-xs text-slate-500">في حال وصول أي جزء من الشعبية من حسابات بمستوى (Level) أقل من المتفق عليه وتعرضت تلك الكمية للسحب، يلتزم متجر GYP STORE بتعويضك فوراً بنفس الكمية المسحوبة. (باقات «Level +30» تكون بدون ضمان سحب).</div>
               </div>
             </div>
             <div class="flex items-start gap-3 rounded-xl bg-slate-50 p-3 border border-slate-200">
@@ -2077,9 +2101,9 @@
       // =========================================================
       // BILINGUAL I18N ENGINE (AR ⇄ EN)
       // =========================================================
-      const STATIC_AR_TO_EN = {"🛡️ ضمان الـ Level": "🛡️ Level Guarantee", "👑 حسابات VIP": "👑 VIP Accounts", "⚠️ بدون ضمان سحب": "⚠️ No Revoke Warranty", "🍗 دعم يومي": "🍗 Daily Support", "🏠 شعبية المنزل": "🏠 Home Popularity", "كروت شعبية 50K": "50K Popularity Cards", "متفرقات VIP": "VIP Mixed Popularity", "متفرقات اقتصادي": "Economy Mixed Popularity", "دعم الفراخ اليومي": "Daily Chicken Support", "أي Level (+30)": "Any Level (+30)", "متاح الآن": "Available Now", "فوري • 50K حتى 5M": "Instant • 50K to 5M", "⚡ فوري (1–4 ساعات)": "⚡ Instant (1–4 Hours)", "🔥 جحفلة: قريباً": "🔥 Snipe: Coming Soon", "دعم آمن وسريع لشعبية المنزل من 50K حتى 5M بأفضل سعر تنافسي — التنفيذ خلال 1 إلى 4 ساعات.": "Fast, safe Home Popularity from 50K up to 5M at a competitive price — delivered within 1–4 hours.", "السعر الإجمالي بالعملة المختارة": "Total Price in Selected Currency", "إتمام طلب شعبية المنزل الآن": "Proceed to Home Popularity Order", "🏠 شعبية المنزل (فوري)": "🏠 Home Popularity (Instant)", "50K حتى 5M • الجحفلة قريباً": "50K to 5M • Snipe Coming Soon", "🏠 شعبية المنزل • فوري": "🏠 Home Pop • Instant", "من 50K حتى 5M (تنفيذ فوري 1–4 ساعات) • جحفلة شعبية المنزل: قريباً": "50K to 5M (Instant 1–4 hrs) • Home Pop Snipe: Coming Soon", "شعبية المنزل • فوري (1–4 ساعات) • الجحفلة قريباً": "Home Popularity • Instant (1–4 hrs) • Snipe Coming Soon", "دعم فراخ": "Chicken Support", "تنبيه الجحفلة: آخر موعد لاستقبال وتأكيد طلبات الجحفلة قبل انتهاء الجولة بساعة واحدة.": "Gahfala Cutoff: Last time to receive & confirm Gahfala orders is 1 hour before the round ends.", "كود ترشيح من صديق — هات صاحبك (اختياري)": "Friend Referral Code (Optional)", "+5K فراخ هدية لك": "+5K Bonus Chicken", "صديقك يحصل على 10K–50K فراخ هدية حسب الطلب، وأنت تحصل على 5K فراخ هدية مع أول طلب مؤهل (كارت 50K، متفرقات 100K+، أو مروحية).": "Your friend earns 10K–50K bonus chicken by tier, and you get 5K bonus chicken on your first eligible order (50K Card, 100K+ Mixed, or Helicopter).", "نظام «هات صاحبك» — Referral": "Refer a Friend — Referral Program", "10K – 50K فراخ هدية": "10K – 50K Bonus Chicken", "رشّح أصدقائك للطلب من GYP STORE واكسب فراخ هدية على كل صديق جديد يشتري بكودك الخاص — وصديقك كمان بياخد 5K فراخ هدية مع أول طلب له!": "Refer friends to GYP STORE and earn bonus chicken on every new friend who orders with your personal code — plus your friend gets 5K bonus chicken on their first order!", "1. استلم كودك الخاص": "1. Get Your Personal Code", "بعد أول طلب لك في المتجر، اطلب كودك المميز (مثل GYP-NAME) لتشاركه مع أصدقائك والكلان.": "After your first store order, request your personal promo code (e.g. GYP-NAME) to share with friends and your clan.", "2. هدية للطرفين": "2. Win-Win Rewards", "مع أول طلب مؤهل لصديقك (كارت 50K، متفرقات 100K+، أو مروحية 125K) يحصل على 5K فراخ وتحصل أنت على 10K–50K حسب الكمية.": "On your friend’s first eligible order (50K Card, 100K+ Mixed, or 125K Helicopter), they get 5K chicken and you earn 10K–50K by tier.", "3. شروط بسيطة": "3. Fair & Simple Rules", "الكود صالح لأول طلب للعميل الجديد فقط، لا يُستخدم لنفس صاحب الكود، ولا يسري على طلبات الفراخ المنفصلة.": "Valid once on a new customer’s first eligible order only; cannot be self-used and does not apply to standalone chicken orders.", "مثال: GYP-AHMED": "e.g. GYP-AHMED", "GYP STORE | متجر دعم شعبية ببجي موبايل": "GYP STORE | Official PUBG Mobile Popularity Store", "دعم شعبية ببجي موبايل": "PUBG Mobile Popularity Store", "الرئيسية": "Home", "الباقات والأسعار": "Packages & Prices", "دعم الفراخ": "Chicken Support", "الطلب السريع": "Quick Order", "الدفع والضمان": "Payment & Warranty", "اختر العملة": "Select Currency", "دولار رقمي (USDT)": "USDT (Crypto)", "ريال سعودي (SAR)": "Saudi Riyal (SAR)", "جنيه مصري (EGP)": "Egyptian Pound (EGP)", "درهم إماراتي (AED)": "UAE Dirham (AED)", "ريال قطري (QAR)": "Qatari Riyal (QAR)", "شدات ببجي (UC)": "PUBG UC Codes (UC)", "احسم معركتك بثقة": "Win Your Battle With Confidence", "مع GYP STORE أنت في الصدارة": "Stay On Top With GYP STORE", "اطلب شعبيتك الآن": "Order Popularity Now", "تصفح الباقات": "Browse Packages", "قناة التليجرام": "Telegram Channel", "جروب المتجر": "Store Group", "أقسام شعبية ببجي موبايل": "PUBG MOBILE POPULARITY CATEGORIES", "اختر نوع الشعبية مباشرة": "Choose Your Popularity Type", "اضغط على أي قسم للدخول لباقاته فوراً": "Tap any category to jump straight to its packages", "كروت 50K": "50K Cards", "Level +45 جاهز": "Level +45 Ready", "متفرقات": "Mixed Popularity", "فوري • جحفلة • +50 / +45 / أي Level": "Instant • Snipe • +50 / +45 / Any Lv.", "مروحية 125K": "125K Helicopter", "فوري وجحفلة": "Instant & Snipe", "Level +45 • حتى 80K": "Level +45 • Up to 80K", "قريباً": "Coming Soon", "شعبية المنزل": "Home Popularity", "ضمان التزام الـ Level": "Level Compliance Guarantee", "تعويض فوري عند المخالفة": "Instant replacement on any mismatch", "حسابات Level +50 و +45": "Level +50 & +45", "حسابات شخصية آمنة": "Safe personal accounts", "جحفلة آخر دقيقة": "Last-Minute Snipe", "الحجز قبل النهاية بساعة": "Book at least 1 hour before end", "طرق دفع متعددة": "Multiple Payment Methods", "محفظة إلكترونية - USDT - UC": "E-Wallet - USDT - UC", "خطوات سهلة وآمنة": "SIMPLE & SECURE PROCESS", "كيف تطلب شعبيتك في 3 خطوات؟": "How to Order in 3 Simple Steps?", "اختر الباقة والكمية": "Choose Package & Quantity", "حدد نوع الشعبية (فوري أو جحفلة) والكمية المطلوبة بعملتك المفضلة.": "Pick your popularity type (Instant or Snipe), quantity, and preferred currency.", "أرسل الطلب وحوّل": "Send Order & Transfer", "اكتب الـ PUBG ID وأرسل تفاصيل طلبك مباشرة على تليجرام أو واتساب.": "Enter your PUBG ID and send your order directly via Telegram or WhatsApp.", "استلم شعبيتك بسرعة": "Receive Popularity Fast", "يبدأ التنفيذ فور تأكيد التحويل مع ضمان كامل للـ Level المتفق عليه.": "Delivery starts right after payment confirmation with full level guarantee.", "قائمة الأسعار المحدثة": "UPDATED PRICE LIST", "باقات دعم الشعبية": "Popularity Packages", "ريال سعودي": "SAR", "جنيه مصري": "EGP", "درهم إماراتي": "AED", "ريال قطري": "QAR", "شدات UC": "UC Codes", "الكل": "All", "كروت 50K (Level +45)": "50K Cards (Level +45)", "دعم فراخ (Level +45)": "Chicken Support (Level +45)", "مروحيات 125K": "125K Helicopters", "شعبية المنزل (قريباً)": "Home Popularity (Coming Soon)", "اضغط على أي باقة متفرقات أدناه لتحديد": "Tap any Mixed package below to select", "التوقيت (⚡ فوري أو 🔥 جحفلة آخر 30 دقيقة)": "timing (⚡ Instant or 🔥 Final 30-Min Snipe)", "والكمية مباشرة من داخل الباقة. باقات «أي Level (+30)» تكون": "and quantity right inside the card. \"Any Level (+30)\" packages come with", "بدون ضمان سحب": "no clawback warranty", "باقات المتفرقات المباشرة بأكواد الشدات (UC)": "Direct Mixed Popularity Tiers (UC Codes)", "اضغط على أي باقة لتحميلها فوراً في نموذج الطلب": "Tap any tier to load it directly into Quick Order", "حسابات Level +45 • الحد اليومي 5K حتى 80K": "Level +45 Accounts • Daily Limit 5K to 80K", "قسم دعم الفراخ اليومي 🍗": "Daily Chicken Support 🍗", "دعم فراخ اقتصادي ومضمون من حسابات": "Budget-friendly, reliable chicken support from", "Level +45": "Level +45", "بكميات تبدأ من": "accounts starting from", "وحتى": "up to", "80,000 شعبية يومياً": "80,000 popularity daily", ". تستغرق طلبات الفراخ عادة من ساعة إلى 5 ساعات حسب الكمية المطلوبة.": ". Chicken orders typically take 1 to 5 hours depending on the requested quantity.", "تنويه هام: يُغلق باب استقبال طلبات الفراخ قبل انتهاء الجولة بـ 6 ساعات.": "Important Notice: Chicken orders close 6 hours before the round ends.", "5K – 80K يومياً": "5K – 80K Daily", "حدد كمية الفراخ اليومية مباشرة": "Select Daily Chicken Quantity", "حرك المؤشر أو اختر الكمية من الأزرار السريعة (5K حتى 80K يومياً)": "Slide or pick a quick preset (5K up to 80K daily)", "العملة الحالية: USDT": "Currency: USDT", "10K فراخ": "10K Chicken", "إجمالي: 10,000 شعبية • Level +45": "Total: 10,000 Popularity • Level +45", "5K فراخ": "5K Chicken", "80K (الحد اليومي)": "80K (Daily Limit)", "السعر الإجمالي للفراخ": "Total Chicken Price", "ما يعادل تقريباً 10 ر.س أو 125 ج.م": "Approx. 10 SAR or 125 EGP", "إتمام طلب الفراخ الآن": "Proceed to Chicken Order", "شعبية المنزل (Home Popularity)": "Home Popularity", "ستتوفر باقات": "Packages for", "قريباً داخل متجر GYP STORE.": "will be available soon at GYP STORE.", "تواصل معنا عبر تليجرام": "Contact Us on Telegram", "تصفح باقات الشعبية المتاحة الآن": "Browse Available Packages", "احسب السعر بدقة وأرسل طلبك في ثوانٍ": "CALCULATE EXACTLY & ORDER IN SECONDS", "الطلب السريع وإتمام الشراء": "Quick Order & Checkout", "اختر نوع الدعم": "Choose Popularity Type", "Level +50 شخصي": "Personal Level +50", "متفرقات +45": "Mixed +45", "الأوفر للكميات": "Best Value Bulk", "متفرقات VIP (+50)": "VIP Mixed (+50)", "حسابات Level +50": "Level +50 Accounts", "هيلي فوري/جحفلة": "Instant / Snipe Heli", "أي Level (+30)": "Any Level (+30)", "الأوفر • بدون ضمان": "Budget • No Warranty", "5K حتى 80K يومياً": "5K to 80K Daily", "توقيت التنفيذ والكمية": "Delivery Timing & Quantity", "⚡ فوري": "⚡ Instant", "🔥 جحفلة": "🔥 Snipe", "2 كروت": "2 Cards", "إجمالي: 100,000 شعبية": "Total: 100,000 Popularity", "1 كارت": "1 Card", "20 كارت": "20 Cards", "طريقة الدفع المفضلة": "Preferred Payment Method", "معرّف Binance الأساسي — بدون رسوم": "Primary Binance ID — Zero Fees", "السعودية — تحويل بنكي / STC Pay": "Saudi Arabia — Bank / STC Pay", "إنستاباي / فودافون كاش": "InstaPay / Vodafone Cash", "داخل مصر — بالجنيه المصري": "Egypt — Local EGP Transfer", "الإمارات — تحويل سريع": "UAE — Fast Transfer", "قطر — تحويل سريع": "Qatar — Fast Transfer", "أكواد شدات ببجي (UC)": "PUBG UC Codes", "أكواد Midasbuy الرسمية": "Official Midasbuy Codes", "ملخص طلبك من GYP STORE": "Your GYP STORE Order Summary", "كروت 50K (فوري)": "50K Cards (Instant)", "الإجمالي المطلوب": "Total Amount", "ما يعادل تقريباً 44 ر.س أو 430 ج.م": "Approx. 44 SAR or 430 EGP", "تنبيه: باقة «أي Level (+30)» اقتصادية وتُرسل بدون ضمان سحب.": "Notice: \"Any Level (+30)\" is a budget tier sent without clawback warranty.", "دعم الفراخ من حسابات Level +45 (من 5K حتى 80K يومياً)، ويُغلق باب استقبال طلبات الفراخ قبل انتهاء الجولة بـ 6 ساعات.": "Chicken support is sent from Level +45 accounts (5K–80K daily). Orders close 6 hours before the round ends.", "معرّف اللاعب (PUBG ID)": "Player ID (PUBG UID)", "اسم الحساب (اختياري)": "In-Game Name (Optional)", "ملاحظة (اختياري)": "Note (Optional)", "معاينة نص فاتورة الطلب قبل الإرسال": "Preview Order Invoice Before Sending", "التحويل على المحفظة الإلكترونية (فودافون كاش)": "E-Wallet Transfer (Vodafone Cash)", "نسخ الرقم": "Copy Number", "يُرجى التواصل أولاً لتأكيد التوفر قبل التحويل، ثم إرسال الإيصال عبر تليجرام أو واتساب للتنفيذ الفوري.": "Please message us first to confirm availability before transferring, then send the receipt via Telegram or WhatsApp.", "مُعرّف Binance ID (الأساسي — بدون رسوم ⚡)": "Binance Pay ID (Primary — Zero Fees ⚡)", "نسخ الـ ID": "Copy ID", "أو عنوان USDT — شبكة": "Or USDT Address — Network", "فقط:": "only:", "نسخ العنوان": "Copy Address", "حوّل المبلغ ثم أرسل إثبات التحويل مع الطلب عبر تليجرام أو واتساب للتنفيذ الفوري.": "Transfer the amount and send proof of payment with your order via Telegram or WhatsApp for instant delivery.", "إرسال الطلب عبر تليجرام": "Send Order via Telegram", "إرسال الطلب عبر واتساب": "Send Order via WhatsApp", "نسخ تفاصيل الطلب": "Copy Order Details", "مرونة كاملة في الدفع وأمان في التنفيذ": "FLEXIBLE PAYMENTS & SAFE DELIVERY", "طرق الدفع وشروط الضمان": "Payment Methods & Warranty", "وسائل الدفع المعتمدة": "Accepted Payment Methods", "Binance Pay (الأساسي — بدون رسوم)": "Binance Pay (Primary — Zero Fees)", "مُعرّف Binance ID:": "Binance Pay ID:", "نسخ ID": "Copy ID", "محفظة": "Wallet", "نسخ": "Copy", "عربي": "AR", "العملات العربية (ريال سعودي • درهم إماراتي • ريال قطري)": "Gulf Currencies (SAR • AED • QAR)", "تسعير مباشر وشفاف يناسب جميع عملائنا في العالم العربي.": "Direct, transparent pricing tailored for customers across the MENA region.", "المحفظة الإلكترونية وإنستاباي (InstaPay)": "E-Wallet & InstaPay (Egypt)", "فودافون كاش على رقم": "Vodafone Cash on", "• تأكيد فوري بالجنيه المصري.": "• Instant confirmation in EGP.", "أكواد شدات ببجي (Midasbuy Codes)": "PUBG UC Codes (Midasbuy)", "متاح الدفع بأكواد شدات رسمية حسب جدول أسعار الشدات الموضح في قسم الباقات.": "Official Midasbuy UC codes accepted per the UC tiers shown in the Packages section.", "شروط التنفيذ وضمان GYP STORE": "Delivery Terms & GYP STORE Warranty", "ضمان التزام الـ Level والتعويض الفوري": "Level Guarantee & Instant Compensation", "في حال وصول أي جزء من الشعبية من حسابات بمستوى (Level) أقل من المتفق عليه وتعرضت تلك الكمية للسحب، يلتزم متجر GYP STORE بتعويضك فوراً بنفس الكمية المسحوبة. (باقات «أي Level +30» تكون بدون ضمان سحب).": "If any popularity arrives from accounts below the agreed level and gets clawed back, GYP STORE guarantees immediate replacement of the exact amount. (\"Any Level +30\" tiers carry no clawback warranty.)", "فتح الشعبية والمعركة قبل الطلب": "Keep Popularity & Battle Open", "يرجى التأكد من أن استقبال الشعبية مفتوح للجميع، والمتجر غير مسؤول عن النقص في حال إغلاق الشعبية.": "Please ensure your popularity settings are open to everyone. The store is not responsible for shortfalls if popularity is restricted.", "سرعة التنفيذ وحجز الجحفلة": "Delivery Speed & Snipe Booking", "الدعم الفوري يتم خلال 15 دقيقة إلى ساعة. لطلبات الجحفلة آخر دقيقة، آخر موعد لتأكيد الحجز قبل نهاية الجولة بساعة على أقصى تقدير.": "Instant delivery takes 15–60 minutes. For last-minute snipes, booking must be confirmed at least 1 hour before the round ends.", "قنواتنا الرسمية وطرق التواصل المباشر": "Official Channels & Direct Contact", "انضم لقناة وجروب GYP STORE لمتابعة العروض اليومية وأسعار الجولات أولاً بأول": "Join the GYP STORE channel & group for daily deals and round updates", "قناة التليجرام الرسمية": "Official Telegram Channel", "واتساب:": "WhatsApp:", "تليجرام:": "Telegram:", "الأسئلة الشائعة": "Frequently Asked Questions", "⚡ سرعة": "⚡ Speed", "🛡️ أمان": "🛡️ Safety", "👑 حسم مضمون": "👑 Guaranteed Win", "القناة": "Channel", "الجروب": "Group", "واتساب": "WhatsApp", "تليجرام": "Telegram", "الباقات": "Packages", "الفراخ": "Chicken", "الضمان": "Warranty", "تم النسخ بنجاح": "Copied successfully"};
+      const STATIC_AR_TO_EN = {"🛡️ ضمان الـ Level": "🛡️ Level Guarantee", "👑 حسابات VIP": "👑 VIP Accounts", "⚠️ بدون ضمان سحب": "⚠️ No Revoke Warranty", "🍗 دعم يومي": "🍗 Daily Support", "🏠 شعبية المنزل": "🏠 Home Popularity", "كروت شعبية 50K": "50K Popularity Cards", "متفرقات VIP": "VIP Mixed Popularity", "متفرقات اقتصادي": "Economy Mixed Popularity", "دعم الفراخ اليومي": "Daily Chicken Support", "متاح الآن": "Available Now", "فوري • 50K حتى 5M": "Instant • 50K to 5M", "⚡ فوري (1–4 ساعات)": "⚡ Instant (1–4 Hours)", "🔥 جحفلة: قريباً": "🔥 Snipe: Coming Soon", "دعم آمن وسريع لشعبية المنزل من 50K حتى 5M بأفضل سعر تنافسي — التنفيذ خلال 1 إلى 4 ساعات.": "Fast, safe Home Popularity from 50K up to 5M at a competitive price — delivered within 1–4 hours.", "السعر الإجمالي بالعملة المختارة": "Total Price in Selected Currency", "إتمام طلب شعبية المنزل الآن": "Proceed to Home Popularity Order", "🏠 شعبية المنزل (فوري)": "🏠 Home Popularity (Instant)", "50K حتى 5M • الجحفلة قريباً": "50K to 5M • Snipe Coming Soon", "🏠 شعبية المنزل • فوري": "🏠 Home Pop • Instant", "من 50K حتى 5M (تنفيذ فوري 1–4 ساعات) • جحفلة شعبية المنزل: قريباً": "50K to 5M (Instant 1–4 hrs) • Home Pop Snipe: Coming Soon", "شعبية المنزل • فوري (1–4 ساعات) • الجحفلة قريباً": "Home Popularity • Instant (1–4 hrs) • Snipe Coming Soon", "دعم فراخ": "Chicken Support", "تنبيه الجحفلة: آخر موعد لاستقبال وتأكيد طلبات الجحفلة قبل انتهاء الجولة بساعة واحدة.": "Gahfala Cutoff: Last time to receive & confirm Gahfala orders is 1 hour before the round ends.", "كود ترشيح من صديق — هات صاحبك (اختياري)": "Friend Referral Code (Optional)", "+5K فراخ هدية لك": "+5K Bonus Chicken", "صديقك يحصل على 10K–50K فراخ هدية حسب الطلب، وأنت تحصل على 5K فراخ هدية مع أول طلب مؤهل (كارت 50K، متفرقات 100K+، أو مروحية).": "Your friend earns 10K–50K bonus chicken by tier, and you get 5K bonus chicken on your first eligible order (50K Card, 100K+ Mixed, or Helicopter).", "نظام «هات صاحبك» — Referral": "Refer a Friend — Referral Program", "10K – 50K فراخ هدية": "10K – 50K Bonus Chicken", "رشّح أصدقائك للطلب من GYP STORE واكسب فراخ هدية على كل صديق جديد يشتري بكودك الخاص — وصديقك كمان بياخد 5K فراخ هدية مع أول طلب له!": "Refer friends to GYP STORE and earn bonus chicken on every new friend who orders with your personal code — plus your friend gets 5K bonus chicken on their first order!", "1. استلم كودك الخاص": "1. Get Your Personal Code", "بعد أول طلب لك في المتجر، اطلب كودك المميز (مثل GYP-NAME) لتشاركه مع أصدقائك والكلان.": "After your first store order, request your personal promo code (e.g. GYP-NAME) to share with friends and your clan.", "2. هدية للطرفين": "2. Win-Win Rewards", "مع أول طلب مؤهل لصديقك (كارت 50K، متفرقات 100K+، أو مروحية 125K) يحصل على 5K فراخ وتحصل أنت على 10K–50K حسب الكمية.": "On your friend’s first eligible order (50K Card, 100K+ Mixed, or 125K Helicopter), they get 5K chicken and you earn 10K–50K by tier.", "3. شروط بسيطة": "3. Fair & Simple Rules", "الكود صالح لأول طلب للعميل الجديد فقط، لا يُستخدم لنفس صاحب الكود، ولا يسري على طلبات الفراخ المنفصلة.": "Valid once on a new customer’s first eligible order only; cannot be self-used and does not apply to standalone chicken orders.", "مثال: GYP-AHMED": "e.g. GYP-AHMED", "GYP STORE | متجر دعم شعبية ببجي موبايل": "GYP STORE | Official PUBG Mobile Popularity Store", "دعم شعبية ببجي موبايل": "PUBG Mobile Popularity Store", "الرئيسية": "Home", "الباقات والأسعار": "Packages & Prices", "دعم الفراخ": "Chicken Support", "الطلب السريع": "Quick Order", "الدفع والضمان": "Payment & Warranty", "اختر العملة": "Select Currency", "دولار رقمي (USDT)": "USDT (Crypto)", "ريال سعودي (SAR)": "Saudi Riyal (SAR)", "جنيه مصري (EGP)": "Egyptian Pound (EGP)", "درهم إماراتي (AED)": "UAE Dirham (AED)", "ريال قطري (QAR)": "Qatari Riyal (QAR)", "شدات ببجي (UC)": "PUBG UC Codes (UC)", "احسم معركتك بثقة": "Win Your Battle With Confidence", "مع GYP STORE أنت في الصدارة": "Stay On Top With GYP STORE", "اطلب شعبيتك الآن": "Order Popularity Now", "تصفح الباقات": "Browse Packages", "قناة التليجرام": "Telegram Channel", "جروب المتجر": "Store Group", "أقسام شعبية ببجي موبايل": "PUBG MOBILE POPULARITY CATEGORIES", "اختر نوع الشعبية مباشرة": "Choose Your Popularity Type", "اضغط على أي قسم للدخول لباقاته فوراً": "Tap any category to jump straight to its packages", "كروت 50K": "50K Cards", "Level +45 جاهز": "Level +45 Ready", "متفرقات": "Mixed Popularity", "مروحية 125K": "125K Helicopter", "فوري وجحفلة": "Instant & Snipe", "Level +45 • حتى 80K": "Level +45 • Up to 80K", "قريباً": "Coming Soon", "شعبية المنزل": "Home Popularity", "ضمان التزام الـ Level": "Level Compliance Guarantee", "تعويض فوري عند المخالفة": "Instant replacement on any mismatch", "حسابات Level +50 و +45": "Level +50 & +45", "حسابات شخصية آمنة": "Safe personal accounts", "جحفلة آخر دقيقة": "Last-Minute Snipe", "الحجز قبل النهاية بساعة": "Book at least 1 hour before end", "طرق دفع متعددة": "Multiple Payment Methods", "محفظة إلكترونية - USDT - UC": "E-Wallet - USDT - UC", "خطوات سهلة وآمنة": "SIMPLE & SECURE PROCESS", "كيف تطلب شعبيتك في 3 خطوات؟": "How to Order in 3 Simple Steps?", "اختر الباقة والكمية": "Choose Package & Quantity", "حدد نوع الشعبية (فوري أو جحفلة) والكمية المطلوبة بعملتك المفضلة.": "Pick your popularity type (Instant or Snipe), quantity, and preferred currency.", "أرسل الطلب وحوّل": "Send Order & Transfer", "اكتب الـ PUBG ID وأرسل تفاصيل طلبك مباشرة على تليجرام أو واتساب.": "Enter your PUBG ID and send your order directly via Telegram or WhatsApp.", "استلم شعبيتك بسرعة": "Receive Popularity Fast", "يبدأ التنفيذ فور تأكيد التحويل مع ضمان كامل للـ Level المتفق عليه.": "Delivery starts right after payment confirmation with full level guarantee.", "قائمة الأسعار المحدثة": "UPDATED PRICE LIST", "باقات دعم الشعبية": "Popularity Packages", "ريال سعودي": "SAR", "جنيه مصري": "EGP", "درهم إماراتي": "AED", "ريال قطري": "QAR", "شدات UC": "UC Codes", "الكل": "All", "كروت 50K (Level +45)": "50K Cards (Level +45)", "دعم فراخ (Level +45)": "Chicken Support (Level +45)", "مروحيات 125K": "125K Helicopters", "شعبية المنزل (قريباً)": "Home Popularity (Coming Soon)", "اضغط على أي باقة متفرقات أدناه لتحديد": "Tap any Mixed package below to select", "التوقيت (⚡ فوري أو 🔥 جحفلة آخر 30 دقيقة)": "timing (⚡ Instant or 🔥 Final 30-Min Snipe)", "والكمية مباشرة من داخل الباقة. باقات «Level (+30)» تكون": "and quantity right inside the card. \"Economy (Level +30)\" packages come with", "بدون ضمان سحب": "no clawback warranty", "باقات المتفرقات المباشرة بأكواد الشدات (UC)": "Direct Mixed Popularity Tiers (UC Codes)", "اضغط على أي باقة لتحميلها فوراً في نموذج الطلب": "Tap any tier to load it directly into Quick Order", "حسابات Level +45 • الحد اليومي 5K حتى 80K": "Level +45 Accounts • Daily Limit 5K to 80K", "قسم دعم الفراخ اليومي 🍗": "Daily Chicken Support 🍗", "دعم فراخ اقتصادي ومضمون من حسابات": "Budget-friendly, reliable chicken support from", "Level +45": "Level +45", "بكميات تبدأ من": "accounts starting from", "وحتى": "up to", "80,000 شعبية يومياً": "80,000 popularity daily", ". تستغرق طلبات الفراخ عادة من ساعة إلى 5 ساعات حسب الكمية المطلوبة.": ". Chicken orders typically take 1 to 5 hours depending on the requested quantity.", "تنويه هام: يُغلق باب استقبال طلبات الفراخ قبل انتهاء الجولة بـ 6 ساعات.": "Important Notice: Chicken orders close 6 hours before the round ends.", "5K – 80K يومياً": "5K – 80K Daily", "حدد كمية الفراخ اليومية مباشرة": "Select Daily Chicken Quantity", "حرك المؤشر أو اختر الكمية من الأزرار السريعة (5K حتى 80K يومياً)": "Slide or pick a quick preset (5K up to 80K daily)", "العملة الحالية: USDT": "Currency: USDT", "10K فراخ": "10K Chicken", "إجمالي: 10,000 شعبية • Level +45": "Total: 10,000 Popularity • Level +45", "5K فراخ": "5K Chicken", "80K (الحد اليومي)": "80K (Daily Limit)", "السعر الإجمالي للفراخ": "Total Chicken Price", "ما يعادل تقريباً 10 ر.س أو 125 ج.م": "Approx. 10 SAR or 125 EGP", "إتمام طلب الفراخ الآن": "Proceed to Chicken Order", "شعبية المنزل (Home Popularity)": "Home Popularity", "ستتوفر باقات": "Packages for", "قريباً داخل متجر GYP STORE.": "will be available soon at GYP STORE.", "تواصل معنا عبر تليجرام": "Contact Us on Telegram", "تصفح باقات الشعبية المتاحة الآن": "Browse Available Packages", "احسب السعر بدقة وأرسل طلبك في ثوانٍ": "CALCULATE EXACTLY & ORDER IN SECONDS", "الطلب السريع وإتمام الشراء": "Quick Order & Checkout", "اختر نوع الدعم": "Choose Popularity Type", "Level +50 شخصي": "Personal Level +50", "متفرقات +45": "Mixed +45", "الأوفر للكميات": "Best Value Bulk", "متفرقات VIP (+50)": "VIP Mixed (+50)", "حسابات Level +50": "Level +50 Accounts", "الأوفر • بدون ضمان": "Budget • No Warranty", "5K حتى 80K يومياً": "5K to 80K Daily", "توقيت التنفيذ والكمية": "Delivery Timing & Quantity", "⚡ فوري": "⚡ Instant", "🔥 جحفلة": "🔥 Snipe", "2 كروت": "2 Cards", "إجمالي: 100,000 شعبية": "Total: 100,000 Popularity", "1 كارت": "1 Card", "20 كارت": "20 Cards", "طريقة الدفع المفضلة": "Preferred Payment Method", "معرّف Binance الأساسي — بدون رسوم": "Primary Binance ID — Zero Fees", "السعودية — تحويل بنكي / STC Pay": "Saudi Arabia — Bank / STC Pay", "إنستاباي / فودافون كاش": "InstaPay / Vodafone Cash", "داخل مصر — بالجنيه المصري": "Egypt — Local EGP Transfer", "الإمارات — تحويل سريع": "UAE — Fast Transfer", "قطر — تحويل سريع": "Qatar — Fast Transfer", "أكواد شدات ببجي (UC)": "PUBG UC Codes", "أكواد Midasbuy الرسمية": "Official Midasbuy Codes", "ملخص طلبك من GYP STORE": "Your GYP STORE Order Summary", "كروت 50K (فوري)": "50K Cards (Instant)", "الإجمالي المطلوب": "Total Amount", "ما يعادل تقريباً 44 ر.س أو 430 ج.م": "Approx. 44 SAR or 430 EGP", "تنبيه: باقة «Level +30» اقتصادية وتُرسل بدون ضمان سحب.": "Note: Level +30 package is budget-priced with no revoke warranty.", "دعم الفراخ من حسابات Level +45 (من 5K حتى 80K يومياً)، ويُغلق باب استقبال طلبات الفراخ قبل انتهاء الجولة بـ 6 ساعات.": "Chicken support is sent from Level +45 accounts (5K–80K daily). Orders close 6 hours before the round ends.", "معرّف اللاعب (PUBG ID)": "Player ID (PUBG UID)", "اسم الحساب (اختياري)": "In-Game Name (Optional)", "ملاحظة (اختياري)": "Note (Optional)", "معاينة نص فاتورة الطلب قبل الإرسال": "Preview Order Invoice Before Sending", "التحويل على المحفظة الإلكترونية (فودافون كاش)": "E-Wallet Transfer (Vodafone Cash)", "نسخ الرقم": "Copy Number", "يُرجى التواصل أولاً لتأكيد التوفر قبل التحويل، ثم إرسال الإيصال عبر تليجرام أو واتساب للتنفيذ الفوري.": "Please message us first to confirm availability before transferring, then send the receipt via Telegram or WhatsApp.", "مُعرّف Binance ID (الأساسي — بدون رسوم ⚡)": "Binance Pay ID (Primary — Zero Fees ⚡)", "نسخ الـ ID": "Copy ID", "أو عنوان USDT — شبكة": "Or USDT Address — Network", "فقط:": "only:", "نسخ العنوان": "Copy Address", "حوّل المبلغ ثم أرسل إثبات التحويل مع الطلب عبر تليجرام أو واتساب للتنفيذ الفوري.": "Transfer the amount and send proof of payment with your order via Telegram or WhatsApp for instant delivery.", "إرسال الطلب عبر تليجرام": "Send Order via Telegram", "إرسال الطلب عبر واتساب": "Send Order via WhatsApp", "نسخ تفاصيل الطلب": "Copy Order Details", "مرونة كاملة في الدفع وأمان في التنفيذ": "FLEXIBLE PAYMENTS & SAFE DELIVERY", "طرق الدفع وشروط الضمان": "Payment Methods & Warranty", "وسائل الدفع المعتمدة": "Accepted Payment Methods", "Binance Pay (الأساسي — بدون رسوم)": "Binance Pay (Primary — Zero Fees)", "مُعرّف Binance ID:": "Binance Pay ID:", "نسخ ID": "Copy ID", "محفظة": "Wallet", "نسخ": "Copy", "عربي": "AR", "العملات العربية (ريال سعودي • درهم إماراتي • ريال قطري)": "Gulf Currencies (SAR • AED • QAR)", "تسعير مباشر وشفاف يناسب جميع عملائنا في العالم العربي.": "Direct, transparent pricing tailored for customers across the MENA region.", "المحفظة الإلكترونية وإنستاباي (InstaPay)": "E-Wallet & InstaPay (Egypt)", "فودافون كاش على رقم": "Vodafone Cash on", "• تأكيد فوري بالجنيه المصري.": "• Instant confirmation in EGP.", "أكواد شدات ببجي (Midasbuy Codes)": "PUBG UC Codes (Midasbuy)", "متاح الدفع بأكواد شدات رسمية حسب جدول أسعار الشدات الموضح في قسم الباقات.": "Official Midasbuy UC codes accepted per the UC tiers shown in the Packages section.", "شروط التنفيذ وضمان GYP STORE": "Delivery Terms & GYP STORE Warranty", "ضمان التزام الـ Level والتعويض الفوري": "Level Guarantee & Instant Compensation", "في حال وصول أي جزء من الشعبية من حسابات بمستوى (Level) أقل من المتفق عليه وتعرضت تلك الكمية للسحب، يلتزم متجر GYP STORE بتعويضك فوراً بنفس الكمية المسحوبة. (باقات «Level +30» تكون بدون ضمان سحب).": "If any popularity arrives from accounts below the agreed level and gets clawed back, GYP STORE guarantees immediate replacement of the exact amount. (\"Level +30\" tiers carry no clawback warranty.)", "فتح الشعبية والمعركة قبل الطلب": "Keep Popularity & Battle Open", "يرجى التأكد من أن استقبال الشعبية مفتوح للجميع، والمتجر غير مسؤول عن النقص في حال إغلاق الشعبية.": "Please ensure your popularity settings are open to everyone. The store is not responsible for shortfalls if popularity is restricted.", "سرعة التنفيذ وحجز الجحفلة": "Delivery Speed & Snipe Booking", "الدعم الفوري يتم خلال 15 دقيقة إلى ساعة. لطلبات الجحفلة آخر دقيقة، آخر موعد لتأكيد الحجز قبل نهاية الجولة بساعة على أقصى تقدير.": "Instant delivery takes 15–60 minutes. For last-minute snipes, booking must be confirmed at least 1 hour before the round ends.", "قنواتنا الرسمية وطرق التواصل المباشر": "Official Channels & Direct Contact", "انضم لقناة وجروب GYP STORE لمتابعة العروض اليومية وأسعار الجولات أولاً بأول": "Join the GYP STORE channel & group for daily deals and round updates", "قناة التليجرام الرسمية": "Official Telegram Channel", "واتساب:": "WhatsApp:", "تليجرام:": "Telegram:", "الأسئلة الشائعة": "Frequently Asked Questions", "⚡ سرعة": "⚡ Speed", "🛡️ أمان": "🛡️ Safety", "👑 حسم مضمون": "👑 Guaranteed Win", "القناة": "Channel", "الجروب": "Group", "واتساب": "WhatsApp", "تليجرام": "Telegram", "الباقات": "Packages", "الفراخ": "Chicken", "الضمان": "Warranty", "تم النسخ بنجاح": "Copied successfully", "مروحية فوري/جحفلة": "Instant / Snipe Helicopter", "🪙 باقات الفراخ الجاهزة بأكواد الشدات (UC)": "🪙 Ready Chicken UC Code Packages", "اضغط للطلب فوراً": "Tap to order now", "100K شعبية منزل": "100K Home Pop", "إجمالي: 100,000 نقطة": "Total: 100,000 Points", "ما يعادل تقريباً 9 ر.س أو 110 ج.م": "Approx. 9 SAR or 110 EGP", "25 كارت": "25 Cards", "🪙 باقات أكواد الشدات (UC) الجاهزة": "🪙 Ready UC Code Packages", "أكواد Midasbuy — اضغط للاختيار": "Midasbuy Codes — Tap to select", "فوري • جحفلة • +50 / +45 / Level +30": "Instant • Snipe • +50 / +45 / Level +30", "متفرقات اقتصادي (Level +30)": "Economy Mixed (Level +30)", "↩️ العودة لاختيار الكمية كاش / USDT": "↩️ Back to Cash / USDT Quantity", "🪙 باقة شدات جاهزة مفعّلة": "🪙 Active Ready-Made UC Package", "1 كارت = 325 UC": "1 Card = 325 UC", "50,000 شعبية (1 كارت)": "50,000 Pop (1 Card)", "↩️ تراجع / العودة للكميات العادية": "↩️ Undo / Back to Custom Quantity"};
       const PLACEHOLDER_AR_TO_EN = {"مثال: 5123456789": "e.g. 5123456789", "للتأكيد قبل الإرسال": "For verification before sending", "مثلاً: نهاية الجولة الساعة 2": "e.g. Round ends at 2:00 AM"};
-      const DYNAMIC_AR_TO_EN = {"🛡️ Level +45 • ضمان الـ Level": "🛡️ Level +45 • Guaranteed", "كروت شعبية 50K (Level +45)": "50K Popularity Cards (Level +45)", "⭐ الأكثر طلباً": "⭐ Most Popular", "حسابات شخصية Level +45 • تنفيذ فوري خلال دقائق أو جحفلة الحسم": "Personal Level +45 accounts • Instant delivery in minutes or last-minute snipe", "جحفلة كروت 50K في لحظات الحسم": "50K Cards snipe in the decisive final moments", "👑 VIP Level +50": "👑 VIP Level +50", "متفرقات VIP (Level +50)": "VIP Mixed Popularity (Level +50)", "حسابات شخصية Level أعلى من 50 • متاح فوري أو جحفلة (آخر 30 دقيقة من المعركة)": "Personal accounts above Level 50 • Instant or Snipe (final 30 min of battle)", "جحفلة المتفرقات تكون في آخر 30 دقيقة من المعركة": "Mixed popularity snipe is delivered in the final 30 minutes of the battle", "متفرقات (Level +45)": "Mixed Popularity (Level +45)", "الأكثر طلباً للكميات الكبيرة • متاح فوري أو جحفلة (آخر 30 دقيقة من المعركة)": "Top choice for bulk quantities • Instant or Snipe (final 30 min of battle)", "⚠️ أي Level (+30) • بدون ضمان سحب": "⚠️ Any Level (+30) • No Warranty", "متفرقات أي Level (+30)": "Any Level Mixed (+30)", "السعر الأوفر للكميات • متاح فوري أو جحفلة (آخر 30 دقيقة) • بدون ضمان سحب": "Most affordable bulk tier • Instant or Snipe (final 30 min) • No clawback warranty", "جحفلة المتفرقات آخر 30 دقيقة • بدون ضمان سحب": "Final 30-min mixed snipe • No clawback warranty", "🚁 هليكوبتر 125K": "🚁 125K Helicopter", "دعم هيلي قوي لرفع النقاط دفعة واحدة أو قلب نتيجة المعركة في ثواني الحسم": "High-impact helicopter drop to boost points fast or flip the battle in final seconds", "إرسال المروحية في ثواني الحسم": "Helicopter drop delivered in the decisive final seconds", "🍗 فراخ • Level +45": "🍗 Chicken • Level +45", "دعم الفراخ اليومي (Level +45)": "Daily Chicken Support (Level +45)", "من 5K حتى 80K يومياً (1–5 ساعات) • يُغلق الطلب قبل انتهاء الجولة بـ 6 ساعات": "5K to 80K daily (1–5 hours) • Orders close 6 hours before the round ends", "حسابات شخصية Level +45": "Personal Level +45 Accounts", "حسابات شخصية Level أعلى من 50": "Personal Accounts Above Level 50", "حسابات Level +45 سريعة": "Fast Level +45 Accounts", "متفرقات Level +45": "Mixed Popularity (Level +45)", "هليكوبتر فوري / جحفلة": "Instant / Snipe Helicopter", "اقتصادي • بدون ضمان سحب": "Budget • No Clawback Warranty", "حسابات Level +45 • حتى 80K يومياً": "Level +45 Accounts • Up to 80K Daily", "325+60 UC للكارت": "325+60 UC per Card", "325+120 UC للكارت": "325+120 UC per Card", "660 UC لكل 130K | 3×1800 UC للمليون": "660 UC per 130K | 3×1800 UC per 1M", "13 × 660 UC للمليون جحفلة": "13 × 660 UC per 1M Snipe", "3×1800 + 325 UC للمليون": "3×1800 + 325 UC per 1M", "13 × 660 + 325 UC للمليون": "13 × 660 + 325 UC per 1M", "660+325 UC للهيلي": "660+325 UC per Heli", "2 × 660 UC للهيلي": "2 × 660 UC per Heli", "325+60 UC للـ 100K | 2×1800+660 UC للمليون": "325+60 UC per 100K | 2×1800+660 UC per 1M", "3×1800 UC للمليون جحفلة": "3×1800 UC per 1M Snipe", "325+60 UC للـ 100K": "325+60 UC per 100K", "60 UC (لـ 15K)": "60 UC (for 15K)"};
+      const DYNAMIC_AR_TO_EN = {"🛡️ Level +45 • ضمان الـ Level": "🛡️ Level +45 • Guaranteed", "كروت شعبية 50K (Level +45)": "50K Popularity Cards (Level +45)", "⭐ الأكثر طلباً": "⭐ Most Popular", "حسابات شخصية Level +45 • تنفيذ فوري خلال دقائق أو جحفلة الحسم": "Personal Level +45 accounts • Instant delivery in minutes or last-minute snipe", "جحفلة كروت 50K في لحظات الحسم": "50K Cards snipe in the decisive final moments", "👑 VIP Level +50": "👑 VIP Level +50", "متفرقات VIP (Level +50)": "VIP Mixed (Level +50)", "حسابات شخصية Level أعلى من 50 • متاح فوري أو جحفلة (آخر 30 دقيقة من المعركة)": "Personal accounts above Level 50 • Instant or Snipe (final 30 min of battle)", "جحفلة المتفرقات تكون في آخر 30 دقيقة من المعركة": "Mixed popularity snipe is delivered in the final 30 minutes of the battle", "متفرقات (Level +45)": "Mixed Popularity (Level +45)", "الأكثر طلباً للكميات الكبيرة • متاح فوري أو جحفلة (آخر 30 دقيقة من المعركة)": "Top choice for bulk quantities • Instant or Snipe (final 30 min of battle)", "⚠️ Level (+30) • بدون ضمان سحب": "⚠️ Economy (Level +30) • No Warranty", "متفرقات Level (+30)": "Level Mixed (+30)", "السعر الأوفر للكميات • متاح فوري أو جحفلة (آخر 30 دقيقة) • بدون ضمان سحب": "Most affordable bulk tier • Instant or Snipe (final 30 min) • No clawback warranty", "جحفلة المتفرقات آخر 30 دقيقة • بدون ضمان سحب": "Final 30-min mixed snipe • No clawback warranty", "🚁 هليكوبتر 125K": "🚁 125K Helicopter", "إرسال المروحية في ثواني الحسم": "Helicopter drop delivered in the decisive final seconds", "🍗 فراخ • Level +45": "🍗 Chicken • Level +45", "دعم الفراخ اليومي (Level +45)": "Daily Chicken Support (Level +45)", "من 5K حتى 80K يومياً (1–5 ساعات) • يُغلق الطلب قبل انتهاء الجولة بـ 6 ساعات": "5K to 80K daily (1–5 hours) • Orders close 6 hours before the round ends", "حسابات شخصية Level +45": "Personal Level +45 Accounts", "حسابات شخصية Level أعلى من 50": "Personal Accounts Above Level 50", "حسابات Level +45 سريعة": "Fast Level +45 Accounts", "متفرقات Level +45": "Mixed Level +45", "هليكوبتر فوري / جحفلة": "Instant / Snipe Helicopter", "اقتصادي • بدون ضمان سحب": "Budget • No Clawback Warranty", "حسابات Level +45 • حتى 80K يومياً": "Level +45 Accounts • Up to 80K Daily", "325+60 UC للكارت": "325+60 UC / Card", "325+120 UC للكارت": "325+120 UC per Card", "660 UC لكل 130K | 3×1800 UC للمليون": "660 UC / 130K | 3×1,800 UC / 1M", "13 × 660 UC للمليون جحفلة": "13 × 660 UC per 1M Snipe", "3×1800 + 325 UC للمليون": "3×1800 + 325 UC per 1M", "13 × 660 + 325 UC للمليون": "13 × 660 + 325 UC per 1M", "660+325 UC للمروحية": "660+325 UC per Heli", "2 × 660 UC للمروحية": "2 × 660 UC per Heli", "325+60 UC للـ 100K | 2×1800+660 UC للمليون": "325+60 UC / 100K | 2×1,800+660 UC / 1M", "3×1800 UC للمليون جحفلة": "3×1,800 UC / 1M Snipe", "325+60 UC للـ 100K": "325+60 UC per 100K", "60 UC (لـ 15K)": "60 UC (for 15K)", "دعم مروحية قوي لرفع النقاط دفعة واحدة أو قلب نتيجة المعركة في ثواني الحسم": "High-impact helicopter support to boost points fast or flip battles in final seconds", "كروت 50K": "50K Cards", "مروحيات 125K": "125K Helicopters", "دعم فراخ (Level +45)": "Chicken Support (Level +45)", "شعبية المنزل (فوري)": "Home Popularity (Instant)", "شعبية المنزل • فوري (1–4 ساعات) • الجحفلة قريباً": "Home Popularity • Instant (1–4 hrs) • Snipe Coming Soon", "من 50K حتى 5M (تنفيذ فوري 1–4 ساعات) • جحفلة شعبية المنزل: قريباً": "50K to 5M (Instant 1–4 hrs) • Home Pop Snipe: Coming Soon", "🏠 شعبية المنزل": "🏠 Home Popularity", "شعبية المنزل": "Home Popularity", "325 UC للكارت": "325 UC / Card", "660 + 3×60 UC للمروحية": "660 + 3×60 UC / Helicopter", "660 + 325 UC للمروحية": "660 + 325 UC / Helicopter", "660 UC لكل 140K | 3×1800 UC للمليون": "660 UC / 140K | 3×1,800 UC / 1M", "3,850 + 1,800 + 60 UC للمليون جحفلة": "3,850 + 1,800 + 60 UC / 1M Snipe", "3×1800 + 325 UC للمليون جحفلة": "3×1,800 + 325 UC / 1M Snipe", "60 UC للـ 15K | 325 UC للـ 80K": "60 UC / 15K | 325 UC / 80K", "متاح كاش / USDT فقط": "Cash / USDT Only", "متفرقات اقتصادي (Level +30)": "Economy Mixed (Level +30)"};
 
       const FAQS_EN = [
         {
@@ -2088,11 +2112,11 @@
         },
         {
           q: 'Is there a warranty against popularity clawback?',
-          a: 'Yes! All 50K Cards and personal Level +50 / +45 accounts are completely safe. If any popularity is clawed back due to being sent from a lower level than agreed, GYP STORE guarantees instant full replacement. (Budget "Any Level +30" packages do not include a clawback warranty.)'
+          a: 'Yes! All 50K Cards and personal Level +50 / +45 accounts are completely safe. If any popularity is clawed back due to being sent from a lower level than agreed, GYP STORE guarantees instant full replacement. (Budget "Level +30" packages do not include a clawback warranty.)'
         },
         {
-          q: 'What is the difference between Level +50, Level +45, and Any Level?',
-          a: 'Level +50 (personal accounts above Level 50) offers maximum safety and stability for advanced rounds. Level +45 is the best-value guaranteed option for large bulk orders. Any Level (+30) is the lowest-cost budget option without clawback warranty.'
+          q: 'What is the difference between Level +50, Level +45, and Level +30?',
+          a: 'Level +50 (personal accounts above Level 50) offers maximum safety and stability for advanced rounds. Level +45 is the best-value guaranteed option for large bulk orders. Economy (Level +30) is the lowest-cost budget option without clawback warranty.'
         },
         {
           q: 'How does payment work with UC codes and local currencies?',
@@ -2252,7 +2276,7 @@
           img: ARTWORK.heli,
           title: 'مروحيات 125K',
           levelSub: '',
-          subtitle: 'دعم هيلي قوي لرفع النقاط دفعة واحدة أو قلب نتيجة المعركة في ثواني الحسم',
+          subtitle: 'دعم مروحية قوي لرفع النقاط دفعة واحدة أو قلب نتيجة المعركة في ثواني الحسم',
           supportsGahfala: true,
           gahfalaNote: 'إرسال المروحية في ثواني الحسم',
           defaultTiming: 'instant',
@@ -2300,81 +2324,81 @@
       const UC_PACKAGES_BY_SERVICE = {
         cards: {
           instant: [
-            { id: 'cards_i_1', label: '1 كارت = 325 UC', title: 'كروت 50K Level +45 — فوري (1 كارت)', titleEn: '50K Cards Level +45 — Instant (1 Card)', points: '50,000 شعبية (1 كارت)', uc: '325 UC' },
-            { id: 'cards_i_2', label: '2 كارت = 660 UC', title: 'كروت 50K Level +45 — فوري (2 كارت)', titleEn: '50K Cards Level +45 — Instant (2 Cards)', points: '100,000 شعبية (2 كارت)', uc: '660 UC' },
-            { id: 'cards_i_5', label: '5 كروت = 1,800 UC', title: 'كروت 50K Level +45 — فوري (5 كروت)', titleEn: '50K Cards Level +45 — Instant (5 Cards)', points: '250,000 شعبية (5 كروت)', uc: '1,800 UC' },
-            { id: 'cards_i_10', label: '10 كروت = 3,850 UC', title: 'كروت 50K Level +45 — فوري (10 كروت)', titleEn: '50K Cards Level +45 — Instant (10 Cards)', points: '500,000 شعبية (10 كروت)', uc: '3,850 UC' }
+            { id: 'cards_i_1', label: '1 كارت = 325 UC', labelEn: '1 Card = 325 UC', title: 'كروت 50K Level +45 — فوري (1 كارت)', titleEn: '50K Cards Level +45 — Instant (1 Card)', points: '50,000 شعبية (1 كارت)', pointsEn: '50,000 Pop (1 Card)', uc: '325 UC' },
+            { id: 'cards_i_2', label: '2 كارت = 660 UC', labelEn: '2 Cards = 660 UC', title: 'كروت 50K Level +45 — فوري (2 كارت)', titleEn: '50K Cards Level +45 — Instant (2 Cards)', points: '100,000 شعبية (2 كارت)', pointsEn: '100,000 Pop (2 Cards)', uc: '660 UC' },
+            { id: 'cards_i_5', label: '5 كروت = 1,800 UC', labelEn: '5 Cards = 1,800 UC', title: 'كروت 50K Level +45 — فوري (5 كروت)', titleEn: '50K Cards Level +45 — Instant (5 Cards)', points: '250,000 شعبية (5 كروت)', pointsEn: '250,000 Pop (5 Cards)', uc: '1,800 UC' },
+            { id: 'cards_i_10', label: '10 كروت = 3,850 UC', labelEn: '10 Cards = 3,850 UC', title: 'كروت 50K Level +45 — فوري (10 كروت)', titleEn: '50K Cards Level +45 — Instant (10 Cards)', points: '500,000 شعبية (10 كروت)', pointsEn: '500,000 Pop (10 Cards)', uc: '3,850 UC' }
           ],
           gahfala: [
-            { id: 'cards_g_1', label: '1 كارت = 325 + 60 UC', title: 'كروت 50K Level +45 — جحفلة (1 كارت)', titleEn: '50K Cards Level +45 — Snipe (1 Card)', points: '50,000 شعبية (1 كارت جحفلة)', uc: '325 + 60 UC' },
-            { id: 'cards_g_2', label: '2 كارت = 660 + 2×60 UC', title: 'كروت 50K Level +45 — جحفلة (2 كارت)', titleEn: '50K Cards Level +45 — Snipe (2 Cards)', points: '100,000 شعبية (2 كارت جحفلة)', uc: '660 + 2×60 UC' },
-            { id: 'cards_g_5', label: '5 كروت = 1,800 + 325 UC', title: 'كروت 50K Level +45 — جحفلة (5 كروت)', titleEn: '50K Cards Level +45 — Snipe (5 Cards)', points: '250,000 شعبية (5 كروت جحفلة)', uc: '1,800 + 325 UC' }
+            { id: 'cards_g_1', label: '1 كارت = 325 + 60 UC', labelEn: '1 Card = 325 + 60 UC', title: 'كروت 50K Level +45 — جحفلة (1 كارت)', titleEn: '50K Cards Level +45 — Snipe (1 Card)', points: '50,000 شعبية (1 كارت جحفلة)', pointsEn: '50,000 Pop (1 Card Snipe)', uc: '325 + 60 UC' },
+            { id: 'cards_g_2', label: '2 كارت = 660 + 2×60 UC', labelEn: '2 Cards = 660 + 2×60 UC', title: 'كروت 50K Level +45 — جحفلة (2 كارت)', titleEn: '50K Cards Level +45 — Snipe (2 Cards)', points: '100,000 شعبية (2 كارت جحفلة)', pointsEn: '100,000 Pop (2 Cards Snipe)', uc: '660 + 2×60 UC' },
+            { id: 'cards_g_5', label: '5 كروت = 1,800 + 325 UC', labelEn: '5 Cards = 1,800 + 325 UC', title: 'كروت 50K Level +45 — جحفلة (5 كروت)', titleEn: '50K Cards Level +45 — Snipe (5 Cards)', points: '250,000 شعبية (5 كروت جحفلة)', pointsEn: '250,000 Pop (5 Cards Snipe)', uc: '1,800 + 325 UC' }
           ]
         },
         heli: {
           instant: [
-            { id: 'heli_i_1', label: '1 هيلي = 660 + 3×60 UC', title: 'مروحيات 125K — فوري (1 هيلي)', titleEn: '125K Helicopters — Instant (1 Heli)', points: '125,000 شعبية (1 هيلي)', uc: '660 + 3×60 UC' },
-            { id: 'heli_i_2', label: '2 هيلي = 1,800 + 60 UC', title: 'مروحيات 125K — فوري (2 هيلي)', titleEn: '125K Helicopters — Instant (2 Helis)', points: '250,000 شعبية (2 هيلي)', uc: '1,800 + 60 UC' },
-            { id: 'heli_i_4', label: '4 هيلي = 2 × 1,800 + 60 UC', title: 'مروحيات 125K — فوري (4 هيلي)', titleEn: '125K Helicopters — Instant (4 Helis)', points: '500,000 شعبية (4 هيلي)', uc: '2 × 1,800 + 60 UC' }
+            { id: 'heli_i_1', label: '1 مروحية = 660 + 3×60 UC', labelEn: '1 Helicopter = 660 + 3×60 UC', title: 'مروحيات 125K — فوري (1 مروحية)', titleEn: '125K Helicopters — Instant (1 Helicopter)', points: '125,000 شعبية (1 مروحية)', pointsEn: '125,000 Pop (1 Helicopter)', uc: '660 + 3×60 UC' },
+            { id: 'heli_i_2', label: '2 مروحية = 1,800 + 60 UC', labelEn: '2 Helicopters = 1,800 + 60 UC', title: 'مروحيات 125K — فوري (2 مروحية)', titleEn: '125K Helicopters — Instant (2 Helicopters)', points: '250,000 شعبية (2 مروحية)', pointsEn: '250,000 Pop (2 Helicopters)', uc: '1,800 + 60 UC' },
+            { id: 'heli_i_4', label: '4 مروحيات = 2 × 1,800 + 60 UC', labelEn: '4 Helicopters = 2 × 1,800 + 60 UC', title: 'مروحيات 125K — فوري (4 مروحيات)', titleEn: '125K Helicopters — Instant (4 Helicopters)', points: '500,000 شعبية (4 مروحيات)', pointsEn: '500,000 Pop (4 Helicopters)', uc: '2 × 1,800 + 60 UC' }
           ],
           gahfala: [
-            { id: 'heli_g_1', label: '1 هيلي = 660 + 325 UC', title: 'مروحيات 125K — جحفلة (1 هيلي)', titleEn: '125K Helicopters — Snipe (1 Heli)', points: '125,000 شعبية (1 هيلي جحفلة)', uc: '660 + 325 UC' },
-            { id: 'heli_g_2', label: '2 هيلي = 1,800 + 325 UC', title: 'مروحيات 125K — جحفلة (2 هيلي)', titleEn: '125K Helicopters — Snipe (2 Helis)', points: '250,000 شعبية (2 هيلي جحفلة)', uc: '1,800 + 325 UC' }
+            { id: 'heli_g_1', label: '1 مروحية = 660 + 325 UC', labelEn: '1 Helicopter = 660 + 325 UC', title: 'مروحيات 125K — جحفلة (1 مروحية)', titleEn: '125K Helicopters — Snipe (1 Helicopter)', points: '125,000 شعبية (1 مروحية جحفلة)', pointsEn: '125,000 Pop (1 Helicopter Snipe)', uc: '660 + 325 UC' },
+            { id: 'heli_g_2', label: '2 مروحية = 1,800 + 325 UC', labelEn: '2 Helicopters = 1,800 + 325 UC', title: 'مروحيات 125K — جحفلة (2 مروحية)', titleEn: '125K Helicopters — Snipe (2 Helicopters)', points: '250,000 شعبية (2 مروحية جحفلة)', pointsEn: '250,000 Pop (2 Helicopters Snipe)', uc: '1,800 + 325 UC' }
           ]
         },
         mixed45: {
           instant: [
-            { id: 'm45_i_70', label: '70K = 325 UC', title: 'متفرقات Level +45 — فوري (70K)', titleEn: 'Mixed Level +45 — Instant (70K)', points: '70,000 شعبية', uc: '325 UC' },
-            { id: 'm45_i_140', label: '140K = 660 UC', title: 'متفرقات Level +45 — فوري (140K)', titleEn: 'Mixed Level +45 — Instant (140K)', points: '140,000 شعبية', uc: '660 UC' },
-            { id: 'm45_i_350', label: '350K = 1,800 UC', title: 'متفرقات Level +45 — فوري (350K)', titleEn: 'Mixed Level +45 — Instant (350K)', points: '350,000 شعبية', uc: '1,800 UC' },
-            { id: 'm45_i_500', label: '500K = 1,800 + 660 UC', title: 'متفرقات Level +45 — فوري (500K)', titleEn: 'Mixed Level +45 — Instant (500K)', points: '500,000 شعبية', uc: '1,800 + 660 UC' },
-            { id: 'm45_i_700', label: '700K = 3,850 UC', title: 'متفرقات Level +45 — فوري (700K)', titleEn: 'Mixed Level +45 — Instant (700K)', points: '700,000 شعبية', uc: '3,850 UC' },
-            { id: 'm45_i_1m', label: '1M = 3 × 1,800 UC', title: 'متفرقات Level +45 — فوري (1M)', titleEn: 'Mixed Level +45 — Instant (1M)', points: '1,000,000 شعبية', uc: '3 × 1,800 UC' }
+            { id: 'm45_i_70', label: '70K = 325 UC', labelEn: '70K = 325 UC', title: 'متفرقات Level +45 — فوري (70K)', titleEn: 'Mixed Level +45 — Instant (70K)', points: '70,000 شعبية', pointsEn: '70,000 Pop', uc: '325 UC' },
+            { id: 'm45_i_140', label: '140K = 660 UC', labelEn: '140K = 660 UC', title: 'متفرقات Level +45 — فوري (140K)', titleEn: 'Mixed Level +45 — Instant (140K)', points: '140,000 شعبية', pointsEn: '140,000 Pop', uc: '660 UC' },
+            { id: 'm45_i_350', label: '350K = 1,800 UC', labelEn: '350K = 1,800 UC', title: 'متفرقات Level +45 — فوري (350K)', titleEn: 'Mixed Level +45 — Instant (350K)', points: '350,000 شعبية', pointsEn: '350,000 Pop', uc: '1,800 UC' },
+            { id: 'm45_i_500', label: '500K = 1,800 + 660 UC', labelEn: '500K = 1,800 + 660 UC', title: 'متفرقات Level +45 — فوري (500K)', titleEn: 'Mixed Level +45 — Instant (500K)', points: '500,000 شعبية', pointsEn: '500,000 Pop', uc: '1,800 + 660 UC' },
+            { id: 'm45_i_700', label: '700K = 3,850 UC', labelEn: '700K = 3,850 UC', title: 'متفرقات Level +45 — فوري (700K)', titleEn: 'Mixed Level +45 — Instant (700K)', points: '700,000 شعبية', pointsEn: '700,000 Pop', uc: '3,850 UC' },
+            { id: 'm45_i_1m', label: '1M = 3 × 1,800 UC', labelEn: '1M = 3 × 1,800 UC', title: 'متفرقات Level +45 — فوري (1M)', titleEn: 'Mixed Level +45 — Instant (1M)', points: '1,000,000 شعبية', pointsEn: '1,000,000 Pop', uc: '3 × 1,800 UC' }
           ],
           gahfala: [
-            { id: 'm45_g_100', label: '100K = 325 + 3×60 UC', title: 'متفرقات Level +45 — جحفلة (100K)', titleEn: 'Mixed Level +45 — Snipe (100K)', points: '100,000 شعبية (جحفلة)', uc: '325 + 3×60 UC' },
-            { id: 'm45_g_120', label: '120K = 660 UC', title: 'متفرقات Level +45 — جحفلة (120K)', titleEn: 'Mixed Level +45 — Snipe (120K)', points: '120,000 شعبية (جحفلة)', uc: '660 UC' },
-            { id: 'm45_g_300', label: '300K = 1,800 UC', title: 'متفرقات Level +45 — جحفلة (300K)', titleEn: 'Mixed Level +45 — Snipe (300K)', points: '300,000 شعبية (جحفلة)', uc: '1,800 UC' },
-            { id: 'm45_g_500', label: '500K = 1,800 + 660 + 325 UC', title: 'متفرقات Level +45 — جحفلة (500K)', titleEn: 'Mixed Level +45 — Snipe (500K)', points: '500,000 شعبية (جحفلة)', uc: '1,800 + 660 + 325 UC' },
-            { id: 'm45_g_1m', label: '1M = 3,850 + 1,800 + 60 UC', title: 'متفرقات Level +45 — جحفلة (1M)', titleEn: 'Mixed Level +45 — Snipe (1M)', points: '1,000,000 شعبية (جحفلة)', uc: '3,850 + 1,800 + 60 UC' }
+            { id: 'm45_g_100', label: '100K = 325 + 3×60 UC', labelEn: '100K = 325 + 3×60 UC', title: 'متفرقات Level +45 — جحفلة (100K)', titleEn: 'Mixed Level +45 — Snipe (100K)', points: '100,000 شعبية (جحفلة)', pointsEn: '100,000 Pop (Snipe)', uc: '325 + 3×60 UC' },
+            { id: 'm45_g_120', label: '120K = 660 UC', labelEn: '120K = 660 UC', title: 'متفرقات Level +45 — جحفلة (120K)', titleEn: 'Mixed Level +45 — Snipe (120K)', points: '120,000 شعبية (جحفلة)', pointsEn: '120,000 Pop (Snipe)', uc: '660 UC' },
+            { id: 'm45_g_300', label: '300K = 1,800 UC', labelEn: '300K = 1,800 UC', title: 'متفرقات Level +45 — جحفلة (300K)', titleEn: 'Mixed Level +45 — Snipe (300K)', points: '300,000 شعبية (جحفلة)', pointsEn: '300,000 Pop (Snipe)', uc: '1,800 UC' },
+            { id: 'm45_g_500', label: '500K = 1,800 + 660 + 325 UC', labelEn: '500K = 1,800 + 660 + 325 UC', title: 'متفرقات Level +45 — جحفلة (500K)', titleEn: 'Mixed Level +45 — Snipe (500K)', points: '500,000 شعبية (جحفلة)', pointsEn: '500,000 Pop (Snipe)', uc: '1,800 + 660 + 325 UC' },
+            { id: 'm45_g_1m', label: '1M = 3,850 + 1,800 + 60 UC', labelEn: '1M = 3,850 + 1,800 + 60 UC', title: 'متفرقات Level +45 — جحفلة (1M)', titleEn: 'Mixed Level +45 — Snipe (1M)', points: '1,000,000 شعبية (جحفلة)', pointsEn: '1,000,000 Pop (Snipe)', uc: '3,850 + 1,800 + 60 UC' }
           ]
         },
         personal50: {
           instant: [
-            { id: 'p50_i_65', label: '65K = 325 UC', title: 'متفرقات VIP Level +50 — فوري (65K)', titleEn: 'VIP Mixed Level +50 — Instant (65K)', points: '65,000 شعبية', uc: '325 UC' },
-            { id: 'p50_i_130', label: '130K = 660 UC', title: 'متفرقات VIP Level +50 — فوري (130K)', titleEn: 'VIP Mixed Level +50 — Instant (130K)', points: '130,000 شعبية', uc: '660 UC' },
-            { id: 'p50_i_330', label: '330K = 1,800 UC', title: 'متفرقات VIP Level +50 — فوري (330K)', titleEn: 'VIP Mixed Level +50 — Instant (330K)', points: '330,000 شعبية', uc: '1,800 UC' },
-            { id: 'p50_i_500', label: '500K = 1,800 + 660 + 60 UC', title: 'متفرقات VIP Level +50 — فوري (500K)', titleEn: 'VIP Mixed Level +50 — Instant (500K)', points: '500,000 شعبية', uc: '1,800 + 660 + 60 UC' },
-            { id: 'p50_i_670', label: '670K = 3,850 UC', title: 'متفرقات VIP Level +50 — فوري (670K)', titleEn: 'VIP Mixed Level +50 — Instant (670K)', points: '670,000 شعبية', uc: '3,850 UC' },
-            { id: 'p50_i_1m', label: '1M = 3 × 1,800 UC', title: 'متفرقات VIP Level +50 — فوري (1M)', titleEn: 'VIP Mixed Level +50 — Instant (1M)', points: '1,000,000 شعبية', uc: '3 × 1,800 UC' }
+            { id: 'p50_i_65', label: '65K = 325 UC', labelEn: '65K = 325 UC', title: 'متفرقات VIP Level +50 — فوري (65K)', titleEn: 'VIP Mixed Level +50 — Instant (65K)', points: '65,000 شعبية', pointsEn: '65,000 Pop', uc: '325 UC' },
+            { id: 'p50_i_130', label: '130K = 660 UC', labelEn: '130K = 660 UC', title: 'متفرقات VIP Level +50 — فوري (130K)', titleEn: 'VIP Mixed Level +50 — Instant (130K)', points: '130,000 شعبية', pointsEn: '130,000 Pop', uc: '660 UC' },
+            { id: 'p50_i_330', label: '330K = 1,800 UC', labelEn: '330K = 1,800 UC', title: 'متفرقات VIP Level +50 — فوري (330K)', titleEn: 'VIP Mixed Level +50 — Instant (330K)', points: '330,000 شعبية', pointsEn: '330,000 Pop', uc: '1,800 UC' },
+            { id: 'p50_i_500', label: '500K = 1,800 + 660 + 60 UC', labelEn: '500K = 1,800 + 660 + 60 UC', title: 'متفرقات VIP Level +50 — فوري (500K)', titleEn: 'VIP Mixed Level +50 — Instant (500K)', points: '500,000 شعبية', pointsEn: '500,000 Pop', uc: '1,800 + 660 + 60 UC' },
+            { id: 'p50_i_670', label: '670K = 3,850 UC', labelEn: '670K = 3,850 UC', title: 'متفرقات VIP Level +50 — فوري (670K)', titleEn: 'VIP Mixed Level +50 — Instant (670K)', points: '670,000 شعبية', pointsEn: '670,000 Pop', uc: '3,850 UC' },
+            { id: 'p50_i_1m', label: '1M = 3 × 1,800 UC', labelEn: '1M = 3 × 1,800 UC', title: 'متفرقات VIP Level +50 — فوري (1M)', titleEn: 'VIP Mixed Level +50 — Instant (1M)', points: '1,000,000 شعبية', pointsEn: '1,000,000 Pop', uc: '3 × 1,800 UC' }
           ],
           gahfala: [
-            { id: 'p50_g_115', label: '115K = 660 UC', title: 'متفرقات VIP Level +50 — جحفلة (115K)', titleEn: 'VIP Mixed Level +50 — Snipe (115K)', points: '115,000 شعبية (جحفلة)', uc: '660 UC' },
-            { id: 'p50_g_290', label: '290K = 1,800 UC', title: 'متفرقات VIP Level +50 — جحفلة (290K)', titleEn: 'VIP Mixed Level +50 — Snipe (290K)', points: '290,000 شعبية (جحفلة)', uc: '1,800 UC' },
-            { id: 'p50_g_1m', label: '1M = 3 × 1,800 + 325 UC', title: 'متفرقات VIP Level +50 — جحفلة (1M)', titleEn: 'VIP Mixed Level +50 — Snipe (1M)', points: '1,000,000 شعبية (جحفلة)', uc: '3 × 1,800 + 325 UC' }
+            { id: 'p50_g_115', label: '115K = 660 UC', labelEn: '115K = 660 UC', title: 'متفرقات VIP Level +50 — جحفلة (115K)', titleEn: 'VIP Mixed Level +50 — Snipe (115K)', points: '115,000 شعبية (جحفلة)', pointsEn: '115,000 Pop (Snipe)', uc: '660 UC' },
+            { id: 'p50_g_290', label: '290K = 1,800 UC', labelEn: '290K = 1,800 UC', title: 'متفرقات VIP Level +50 — جحفلة (290K)', titleEn: 'VIP Mixed Level +50 — Snipe (290K)', points: '290,000 شعبية (جحفلة)', pointsEn: '290,000 Pop (Snipe)', uc: '1,800 UC' },
+            { id: 'p50_g_1m', label: '1M = 3 × 1,800 + 325 UC', labelEn: '1M = 3 × 1,800 + 325 UC', title: 'متفرقات VIP Level +50 — جحفلة (1M)', titleEn: 'VIP Mixed Level +50 — Snipe (1M)', points: '1,000,000 شعبية (جحفلة)', pointsEn: '1,000,000 Pop (Snipe)', uc: '3 × 1,800 + 325 UC' }
           ]
         },
         anylevel: {
           instant: [
-            { id: 'any_i_75', label: '75K = 325 UC', title: 'متفرقات اقتصادي Level +30 — فوري (75K)', titleEn: 'Economy Mixed Level +30 — Instant (75K)', points: '75,000 شعبية', uc: '325 UC' },
-            { id: 'any_i_100', label: '100K = 325 + 60 UC', title: 'متفرقات اقتصادي Level +30 — فوري (100K)', titleEn: 'Economy Mixed Level +30 — Instant (100K)', points: '100,000 شعبية', uc: '325 + 60 UC' },
-            { id: 'any_i_150', label: '150K = 660 UC', title: 'متفرقات اقتصادي Level +30 — فوري (150K)', titleEn: 'Economy Mixed Level +30 — Instant (150K)', points: '150,000 شعبية', uc: '660 UC' },
-            { id: 'any_i_400', label: '400K = 1,800 UC', title: 'متفرقات اقتصادي Level +30 — فوري (400K)', titleEn: 'Economy Mixed Level +30 — Instant (400K)', points: '400,000 شعبية', uc: '1,800 UC' },
-            { id: 'any_i_500', label: '500K = 1,800 + 325 UC', title: 'متفرقات اقتصادي Level +30 — فوري (500K)', titleEn: 'Economy Mixed Level +30 — Instant (500K)', points: '500,000 شعبية', uc: '1,800 + 325 UC' },
-            { id: 'any_i_800', label: '800K = 3,850 UC', title: 'متفرقات اقتصادي Level +30 — فوري (800K)', titleEn: 'Economy Mixed Level +30 — Instant (800K)', points: '800,000 شعبية', uc: '3,850 UC' },
-            { id: 'any_i_1m', label: '1M = 2 × 1,800 + 660 UC', title: 'متفرقات اقتصادي Level +30 — فوري (1M)', titleEn: 'Economy Mixed Level +30 — Instant (1M)', points: '1,000,000 شعبية', uc: '2 × 1,800 + 660 UC' }
+            { id: 'any_i_75', label: '75K = 325 UC', labelEn: '75K = 325 UC', title: 'متفرقات اقتصادي Level +30 — فوري (75K)', titleEn: 'Economy Mixed Level +30 — Instant (75K)', points: '75,000 شعبية', pointsEn: '75,000 Pop', uc: '325 UC' },
+            { id: 'any_i_100', label: '100K = 325 + 60 UC', labelEn: '100K = 325 + 60 UC', title: 'متفرقات اقتصادي Level +30 — فوري (100K)', titleEn: 'Economy Mixed Level +30 — Instant (100K)', points: '100,000 شعبية', pointsEn: '100,000 Pop', uc: '325 + 60 UC' },
+            { id: 'any_i_150', label: '150K = 660 UC', labelEn: '150K = 660 UC', title: 'متفرقات اقتصادي Level +30 — فوري (150K)', titleEn: 'Economy Mixed Level +30 — Instant (150K)', points: '150,000 شعبية', pointsEn: '150,000 Pop', uc: '660 UC' },
+            { id: 'any_i_400', label: '400K = 1,800 UC', labelEn: '400K = 1,800 UC', title: 'متفرقات اقتصادي Level +30 — فوري (400K)', titleEn: 'Economy Mixed Level +30 — Instant (400K)', points: '400,000 شعبية', pointsEn: '400,000 Pop', uc: '1,800 UC' },
+            { id: 'any_i_500', label: '500K = 1,800 + 325 UC', labelEn: '500K = 1,800 + 325 UC', title: 'متفرقات اقتصادي Level +30 — فوري (500K)', titleEn: 'Economy Mixed Level +30 — Instant (500K)', points: '500,000 شعبية', pointsEn: '500,000 Pop', uc: '1,800 + 325 UC' },
+            { id: 'any_i_800', label: '800K = 3,850 UC', labelEn: '800K = 3,850 UC', title: 'متفرقات اقتصادي Level +30 — فوري (800K)', titleEn: 'Economy Mixed Level +30 — Instant (800K)', points: '800,000 شعبية', pointsEn: '800,000 Pop', uc: '3,850 UC' },
+            { id: 'any_i_1m', label: '1M = 2 × 1,800 + 660 UC', labelEn: '1M = 2 × 1,800 + 660 UC', title: 'متفرقات اقتصادي Level +30 — فوري (1M)', titleEn: 'Economy Mixed Level +30 — Instant (1M)', points: '1,000,000 شعبية', pointsEn: '1,000,000 Pop', uc: '2 × 1,800 + 660 UC' }
           ],
           gahfala: [
-            { id: 'any_g_100', label: '100K = 325 + 2×60 UC', title: 'متفرقات اقتصادي Level +30 — جحفلة (100K)', titleEn: 'Economy Mixed Level +30 — Snipe (100K)', points: '100,000 شعبية (جحفلة)', uc: '325 + 2×60 UC' },
-            { id: 'any_g_135', label: '135K = 660 UC', title: 'متفرقات اقتصادي Level +30 — جحفلة (135K)', titleEn: 'Economy Mixed Level +30 — Snipe (135K)', points: '135,000 شعبية (جحفلة)', uc: '660 UC' },
-            { id: 'any_g_1m', label: '1M = 3 × 1,800 UC', title: 'متفرقات اقتصادي Level +30 — جحفلة (1M)', titleEn: 'Economy Mixed Level +30 — Snipe (1M)', points: '1,000,000 شعبية (جحفلة)', uc: '3 × 1,800 UC' }
+            { id: 'any_g_100', label: '100K = 325 + 2×60 UC', labelEn: '100K = 325 + 2×60 UC', title: 'متفرقات اقتصادي Level +30 — جحفلة (100K)', titleEn: 'Economy Mixed Level +30 — Snipe (100K)', points: '100,000 شعبية (جحفلة)', pointsEn: '100,000 Pop (Snipe)', uc: '325 + 2×60 UC' },
+            { id: 'any_g_135', label: '135K = 660 UC', labelEn: '135K = 660 UC', title: 'متفرقات اقتصادي Level +30 — جحفلة (135K)', titleEn: 'Economy Mixed Level +30 — Snipe (135K)', points: '135,000 شعبية (جحفلة)', pointsEn: '135,000 Pop (Snipe)', uc: '660 UC' },
+            { id: 'any_g_1m', label: '1M = 3 × 1,800 UC', labelEn: '1M = 3 × 1,800 UC', title: 'متفرقات اقتصادي Level +30 — جحفلة (1M)', titleEn: 'Economy Mixed Level +30 — Snipe (1M)', points: '1,000,000 شعبية (جحفلة)', pointsEn: '1,000,000 Pop (Snipe)', uc: '3 × 1,800 UC' }
           ]
         },
         chicken: {
           instant: [
-            { id: 'chk_i_15', label: '15K فراخ = 60 UC', title: 'دعم الفراخ اليومي Level +45 (15K)', titleEn: 'Daily Chicken Support Level +45 (15K)', points: '15,000 شعبية فراخ', uc: '60 UC' },
-            { id: 'chk_i_30', label: '30K فراخ = 2 × 60 UC', title: 'دعم الفراخ اليومي Level +45 (30K)', titleEn: 'Daily Chicken Support Level +45 (30K)', points: '30,000 شعبية فراخ', uc: '2 × 60 UC' },
-            { id: 'chk_i_80', label: '80K فراخ = 325 UC', title: 'دعم الفراخ اليومي Level +45 (80K)', titleEn: 'Daily Chicken Support Level +45 (80K)', points: '80,000 شعبية فراخ', uc: '325 UC' }
+            { id: 'chk_i_15', label: '15K فراخ = 60 UC', labelEn: '15K Chicken = 60 UC', title: 'دعم الفراخ اليومي Level +45 (15K)', titleEn: 'Daily Chicken Support Level +45 (15K)', points: '15,000 شعبية فراخ', pointsEn: '15,000 Chicken Pop', uc: '60 UC' },
+            { id: 'chk_i_30', label: '30K فراخ = 2 × 60 UC', labelEn: '30K Chicken = 2 × 60 UC', title: 'دعم الفراخ اليومي Level +45 (30K)', titleEn: 'Daily Chicken Support Level +45 (30K)', points: '30,000 شعبية فراخ', pointsEn: '30,000 Chicken Pop', uc: '2 × 60 UC' },
+            { id: 'chk_i_80', label: '80K فراخ = 325 UC', labelEn: '80K Chicken = 325 UC', title: 'دعم الفراخ اليومي Level +45 (80K)', titleEn: 'Daily Chicken Support Level +45 (80K)', points: '80,000 شعبية فراخ', pointsEn: '80,000 Chicken Pop', uc: '325 UC' }
           ]
         }
       };
@@ -2407,8 +2431,8 @@
           unitSingular: '× 100K',
           unitPlural: '× 100K',
           presets: [1, 3, 5, 10, 20],
-          instant: { egp: 300, usdt: 6, sar: 25, m1Egp: 2950, m1Usdt: 55, m1Sar: 240, ucLabel: '660 UC لكل 130K | 3×1800 UC للمليون' },
-          gahfala: { egp: 350, usdt: 6.5, sar: 29, m1Egp: 3480, m1Usdt: 64, m1Sar: 285, ucLabel: '13 × 660 UC للمليون جحفلة' }
+          instant: { egp: 300, usdt: 6, sar: 25, m1Egp: 2950, m1Usdt: 55, m1Sar: 240, ucLabel: '660 UC لكل 140K | 3×1800 UC للمليون' },
+          gahfala: { egp: 350, usdt: 6.5, sar: 29, m1Egp: 3480, m1Usdt: 64, m1Sar: 285, ucLabel: '3,850 + 1,800 + 60 UC للمليون جحفلة' }
         },
         personal50: {
           name: 'متفرقات VIP (Level +50)',
@@ -2419,8 +2443,8 @@
           unitSingular: '× 100K',
           unitPlural: '× 100K',
           presets: [1, 5, 10, 20],
-          instant: { egp: 320, usdt: 6, sar: 26, m1Egp: 3150, m1Usdt: 58, m1Sar: 255, ucLabel: '3×1800 + 325 UC للمليون' },
-          gahfala: { egp: 370, usdt: 6.8, sar: 31, m1Egp: 3650, m1Usdt: 67, m1Sar: 300, ucLabel: '13 × 660 + 325 UC للمليون' }
+          instant: { egp: 320, usdt: 6, sar: 26, m1Egp: 3150, m1Usdt: 58, m1Sar: 255, ucLabel: '660 UC لكل 130K | 3×1800 UC للمليون' },
+          gahfala: { egp: 370, usdt: 6.8, sar: 31, m1Egp: 3650, m1Usdt: 67, m1Sar: 300, ucLabel: '3×1800 + 325 UC للمليون جحفلة' }
         },
         heli: {
           name: 'مروحيات 125K',
@@ -2428,14 +2452,14 @@
           unitPoints: 125000,
           min: 1,
           max: 20,
-          unitSingular: 'هيلي',
-          unitPlural: 'هيلي',
+          unitSingular: 'مروحية',
+          unitPlural: 'مروحيات',
           presets: [1, 2, 4, 8, 12, 20],
-          instant: { egp: 580, usdt: 12, sar: 50, ucLabel: '660+325 UC للهيلي' },
-          gahfala: { egp: 660, usdt: 14, sar: 65, ucLabel: '2 × 660 UC للهيلي' }
+          instant: { egp: 580, usdt: 12, sar: 50, ucLabel: '660 + 3×60 UC للمروحية' },
+          gahfala: { egp: 660, usdt: 14, sar: 65, ucLabel: '660 + 325 UC للمروحية' }
         },
         anylevel: {
-          name: 'أي Level (+30)',
+          name: 'متفرقات اقتصادي (Level +30)',
           levelBadge: 'اقتصادي • بدون ضمان سحب',
           unitPoints: 100000,
           min: 1,
@@ -2456,8 +2480,8 @@
           unitSingular: 'باقة',
           unitPlural: 'باقات',
           presets: [0, 1, 3, 5, 7, 9, 11, 13, 15],
-          instant: { egp: 2.5, usdt: 0.048, sar: 0.19, ucLabel: '325+60 UC للـ 100K' },
-          gahfala: { egp: 2.5, usdt: 0.048, sar: 0.19, ucLabel: '325+60 UC للـ 100K' }
+          instant: { egp: 2.5, usdt: 0.048, sar: 0.19, ucLabel: '60 UC للـ 15K | 325 UC للـ 80K' },
+          gahfala: { egp: 2.5, usdt: 0.048, sar: 0.19, ucLabel: '60 UC للـ 15K | 325 UC للـ 80K' }
         },
         homepop: {
           name: 'شعبية المنزل (فوري)',
@@ -2493,11 +2517,11 @@
         },
         {
           q: 'هل يوجد ضمان ضد سحب الشعبية؟',
-          a: 'نعم، جميع الكروت وحسابات الدعم الشخصي (Level +50 و+45) آمنة تماماً، وفي حالة حدوث أي سحب بسبب الإرسال من Level أقل من المتفق عليه يلتزم متجر GYP STORE بالتعويض الفوري بنفس الكمية التي أُرسلت منه وتم سحبها. (ملاحظة: باقات «أي Level +30» تكون بدون ضمان سحب).'
+          a: 'نعم، جميع الكروت وحسابات الدعم الشخصي (Level +50 و+45) آمنة تماماً، وفي حالة حدوث أي سحب بسبب الإرسال من Level أقل من المتفق عليه يلتزم متجر GYP STORE بالتعويض الفوري بنفس الكمية التي أُرسلت منه وتم سحبها. (ملاحظة: باقات «Level +30» تكون بدون ضمان سحب).'
         },
         {
-          q: 'ما الفرق بين باقة Level +50 وباقة Level +45 وباقة «أي Level»؟',
-          a: 'حسابات Level +50 (حسابات شخصية Level أعلى من 50) تكون ذات مستوى أعلى ومطلوبة بشدة في الجولات المتقدمة لأنها تضمن أماناً وثباتاً أكبر للشعبية، بينما باقة +45 توفر سعراً اقتصادياً ممتازاً للكميات الكبيرة مع ضمان التزام الـ Level، أما باقة «أي Level (+30)» فهي الخيار الأوفر سعراً وتُرسل بدون ضمان سحب.'
+          q: 'ما الفرق بين باقة Level +50 وباقة Level +45 وباقة «Level +30»؟',
+          a: 'حسابات Level +50 (حسابات شخصية Level أعلى من 50) تكون ذات مستوى أعلى ومطلوبة بشدة في الجولات المتقدمة لأنها تضمن أماناً وثباتاً أكبر للشعبية، بينما باقة +45 توفر سعراً اقتصادياً ممتازاً للكميات الكبيرة مع ضمان التزام الـ Level، أما باقة «Level +30» فهي الخيار الأوفر سعراً وتُرسل بدون ضمان سحب.'
         },
         {
           q: 'كيف يتم حساب الدفع بأكواد الشدات (UC) والعملات العربية؟',
@@ -2509,6 +2533,7 @@
         view: 'home',
         lang: (function(){ try { return localStorage.getItem('gyp_lang') || 'ar'; } catch(e) { return 'ar'; } })(),
         currency: 'USDT',
+        lastCashCurrency: 'USDT',
         category: 'all',
         service: 'cards',
         timing: 'instant',
@@ -2535,11 +2560,26 @@
       }
 
       function formatPoints(pts) {
+        const popWord = isEn() ? 'Pop' : 'شعبية';
         if (pts >= 1000000) {
           const m = pts / 1000000;
-          return (Number.isInteger(m) ? m : m.toFixed(2)) + 'M (' + formatNumber(pts) + ' شعبية)';
+          return (Number.isInteger(m) ? m : m.toFixed(2)) + 'M (' + formatNumber(pts) + ' ' + popWord + ')';
         }
-        return (pts / 1000) + 'K (' + formatNumber(pts) + ' شعبية)';
+        return (pts / 1000) + 'K (' + formatNumber(pts) + ' ' + popWord + ')';
+      }
+
+      function formatUnitLabel(serviceKey, val) {
+        if (serviceKey === 'cards') {
+          if (isEn()) return `${val} ${val === 1 ? 'Card' : 'Cards'}`;
+          return `${val} ${val >= 3 && val <= 10 ? 'كروت' : 'كارت'}`;
+        }
+        if (serviceKey === 'heli') {
+          if (isEn()) return `${val} ${val === 1 ? 'Helicopter' : 'Helicopters'}`;
+          return `${val} ${val >= 3 && val <= 10 ? 'مروحيات' : 'مروحية'}`;
+        }
+        const cfg = SERVICE_CONFIG[serviceKey];
+        if (!cfg) return String(val);
+        return `${val} ${val === 1 ? cfg.unitSingular : cfg.unitPlural}`;
       }
 
       function showToast(msg, icon = '✅') {
@@ -2559,6 +2599,11 @@
       function navigateTo(viewName, updateHash = true) {
         if (!VALID_VIEWS.includes(viewName)) viewName = 'home';
         state.view = viewName;
+        if (viewName === 'homepop' && state.currency === 'UC') {
+          state.currency = state.lastCashCurrency || 'USDT';
+          state.customUcTier = null;
+          renderAll();
+        }
 
         VALID_VIEWS.forEach(v => {
           const el = document.getElementById('view-' + v);
@@ -2600,16 +2645,16 @@
         const qar = Math.max(1, Math.round(sar * 0.96));
 
         if (currency === 'USDT') return usdt + ' USDT';
-        if (currency === 'SAR') return sar + ' ر.س';
-        if (currency === 'EGP') return formatNumber(egp) + ' ج.م';
-        if (currency === 'AED') return aed + ' د.إ';
-        if (currency === 'QAR') return qar + ' ر.ق';
+        if (currency === 'SAR') return sar + (isEn() ? ' SAR' : ' ر.س');
+        if (currency === 'EGP') return formatNumber(egp) + (isEn() ? ' EGP' : ' ج.م');
+        if (currency === 'AED') return aed + (isEn() ? ' AED' : ' د.إ');
+        if (currency === 'QAR') return qar + (isEn() ? ' QAR' : ' ر.ق');
         if (currency === 'UC') {
           if (chickenK === 100) return '325 + 60 UC';
           if (chickenK >= 80) return '325 UC';
           if (chickenK >= 50) return '3 × 60 UC';
           if (chickenK >= 30) return '2 × 60 UC';
-          return '60 UC (لـ 15K)';
+          return isEn() ? '60 UC (for 15K)' : '60 UC (لـ 15K)';
         }
         return usdt + ' USDT';
       }
@@ -2620,7 +2665,7 @@
         const k = steps[idx];
 
         const currLabel = document.getElementById('chicken-curr-label');
-        if (currLabel) currLabel.textContent = 'العملة الحالية: ' + state.currency;
+        if (currLabel) currLabel.textContent = (isEn() ? 'Active Currency: ' : 'العملة الحالية: ') + state.currency;
 
         const qtyLabel = document.getElementById('chk-inline-qty-label');
         const ptsLabel = document.getElementById('chk-inline-pts-label');
@@ -2664,7 +2709,7 @@
           chkUcEl.innerHTML = chkUcList.map((t, idx) => `
             <button type="button" data-chk-uc-idx="${idx}"
                     class="rounded-lg border border-amber-300 bg-white px-2.5 py-1.5 text-[11px] font-extrabold text-amber-800 transition hover:bg-amber-100">
-              ${t.label}
+              ${isEn() ? (t.labelEn || t.label) : t.label}
             </button>
           `).join('');
           chkUcEl.querySelectorAll('[data-chk-uc-idx]').forEach(btn => {
@@ -2673,6 +2718,19 @@
               if (tier) selectUcPackage('chicken', 'instant', tier);
             });
           });
+        }
+
+        const chkStd = document.getElementById('chk-standard-controls');
+        const chkBackBtn = document.getElementById('chk-uc-back-btn');
+        const chkRightBox = document.getElementById('chk-inline-summary-box');
+        const chkLeftCol = document.getElementById('chk-left-col');
+        const isUcMode = state.currency === 'UC';
+        if (chkStd) chkStd.classList.toggle('hidden', isUcMode);
+        if (chkBackBtn) chkBackBtn.classList.toggle('hidden', !isUcMode);
+        if (chkRightBox) chkRightBox.classList.toggle('hidden', isUcMode);
+        if (chkLeftCol) {
+          chkLeftCol.classList.toggle('md:col-span-12', isUcMode);
+          chkLeftCol.classList.toggle('md:col-span-7', !isUcMode);
         }
       }
 
@@ -2730,30 +2788,32 @@
           altText = isEn() ? `Approx. ${sarClean} SAR or ${formatNumber(egp)} EGP` : `ما يعادل تقريباً ${sarClean} ر.س أو ${formatNumber(egp)} ج.م`;
           payLabel = 'USDT (Binance ID: 764898036 / BEP20)';
         } else if (currency === 'SAR') {
-          mainPrice = sarClean + ' ر.س';
-          altText = `ما يعادل تقريباً ${usdtClean} USDT`;
-          payLabel = 'ريال سعودي (SAR)';
+          mainPrice = sarClean + (isEn() ? ' SAR' : ' ر.س');
+          altText = isEn() ? `Approx. ${usdtClean} USDT` : `ما يعادل تقريباً ${usdtClean} USDT`;
+          payLabel = isEn() ? 'Saudi Riyal (SAR)' : 'ريال سعودي (SAR)';
         } else if (currency === 'EGP') {
-          mainPrice = formatNumber(egp) + ' ج.م';
-          altText = `ما يعادل تقريباً ${usdtClean} USDT أو ${sarClean} ر.س`;
-          payLabel = 'إنستاباي / فودافون كاش (EGP)';
+          mainPrice = formatNumber(egp) + (isEn() ? ' EGP' : ' ج.م');
+          altText = isEn() ? `Approx. ${usdtClean} USDT or ${sarClean} SAR` : `ما يعادل تقريباً ${usdtClean} USDT أو ${sarClean} ر.س`;
+          payLabel = isEn() ? 'InstaPay / Vodafone Cash (EGP)' : 'إنستاباي / فودافون كاش (EGP)';
         } else if (currency === 'AED') {
-          mainPrice = aedClean + ' د.إ';
-          altText = `ما يعادل تقريباً ${usdtClean} USDT`;
-          payLabel = 'درهم إماراتي (AED)';
+          mainPrice = aedClean + (isEn() ? ' AED' : ' د.إ');
+          altText = isEn() ? `Approx. ${usdtClean} USDT` : `ما يعادل تقريباً ${usdtClean} USDT`;
+          payLabel = isEn() ? 'UAE Dirham (AED)' : 'درهم إماراتي (AED)';
         } else if (currency === 'QAR') {
-          mainPrice = qarClean + ' ر.ق';
-          altText = `ما يعادل تقريباً ${usdtClean} USDT`;
-          payLabel = 'ريال قطري (QAR)';
+          mainPrice = qarClean + (isEn() ? ' QAR' : ' ر.ق');
+          altText = isEn() ? `Approx. ${usdtClean} USDT` : `ما يعادل تقريباً ${usdtClean} USDT`;
+          payLabel = isEn() ? 'Qatari Riyal (QAR)' : 'ريال قطري (QAR)';
         } else if (currency === 'UC') {
-          if (serviceKey === 'cards') {
+          if (serviceKey === 'homepop') {
+            mainPrice = isEn() ? 'Cash / USDT Only' : 'متاح كاش / USDT فقط';
+          } else if (serviceKey === 'cards') {
             mainPrice = timing === 'instant'
-              ? `${qty} × (325 + 60 UC)`
-              : `${qty} × (325 + 120 UC)`;
+              ? `${qty} × 325 UC`
+              : `${qty} × (325 + 60 UC)`;
           } else if (serviceKey === 'heli') {
             mainPrice = timing === 'instant'
-              ? `${qty} × (660 + 325 UC)`
-              : `${qty * 2} × 660 UC`;
+              ? `${qty} × (660 + 3×60 UC)`
+              : `${qty} × (660 + 325 UC)`;
           } else if (serviceKey === 'chicken') {
             mainPrice = getChickenPriceForStep(chickenK, 'UC');
           } else {
@@ -2764,18 +2824,18 @@
                   ? `${millions * 3} × 1,800 UC`
                   : `${millions * 2} × 1,800 + ${millions} × 660 UC`;
               } else if (timing === 'gahfala') {
-                mainPrice = `${millions * 13} × 660 UC`;
-              } else {
                 mainPrice = serviceKey === 'personal50'
                   ? `${millions * 3} × 1,800 + ${millions} × 325 UC`
-                  : `${millions * 3} × 1,800 UC`;
+                  : `${millions} × (3,850 + 1,800 + 60 UC)`;
+              } else {
+                mainPrice = `${millions * 3} × 1,800 UC`;
               }
             } else {
-              mainPrice = tier.ucLabel;
+              mainPrice = tr(tier.ucLabel);
             }
           }
-          altText = `قيمة الطلب كاش: ${formatNumber(egp)} ج.م`;
-          payLabel = 'أكواد شدات ببجي (UC)';
+          altText = isEn() ? `Cash value: ${formatNumber(egp)} EGP` : `قيمة الطلب كاش: ${formatNumber(egp)} ج.م`;
+          payLabel = isEn() ? 'PUBG UC Codes' : 'أكواد شدات ببجي (UC)';
         }
 
         let qtyLabel = '';
@@ -2790,17 +2850,17 @@
           const totalK = Math.round(qty * 100);
           qtyLabel = totalK >= 1000 ? `${+(totalK / 1000).toFixed(2)}M ${isEn() ? 'Pop' : 'شعبية'}` : `${totalK}K ${isEn() ? 'Pop' : 'شعبية'}`;
         } else {
-          const uSing = cfg.unitSingular === 'كارت' ? (isEn() ? 'Card' : 'كارت') : (cfg.unitSingular === 'هيلي' ? (isEn() ? 'Heli' : 'هيلي') : (isEn() ? 'Pack' : cfg.unitSingular)); const uPlur = cfg.unitPlural === 'كروت' ? (isEn() ? 'Cards' : 'كروت') : (cfg.unitPlural === 'هيلي' ? (isEn() ? 'Helis' : 'هيلي') : (isEn() ? 'Packs' : cfg.unitPlural)); qtyLabel = `${qty} ${qty === 1 ? uSing : uPlur}`;
+          qtyLabel = formatUnitLabel(serviceKey, qty);
         }
 
         const timingLabel = timing === 'instant'
-          ? 'فوري'
+          ? (isEn() ? 'Instant' : 'فوري')
           : (serviceKey === 'mixed45' || serviceKey === 'personal50' || serviceKey === 'anylevel')
-            ? 'جحفلة آخر 30 دقيقة'
-            : 'جحفلة';
+            ? (isEn() ? 'Last 30-Min Snipe' : 'جحفلة آخر 30 دقيقة')
+            : (isEn() ? 'Snipe' : 'جحفلة');
 
         return {
-          title: `${cfg.name} (${timingLabel})`,
+          title: `${tr(cfg.name)} (${timingLabel})`,
           qtyLabel,
           pointsText: formatPoints(totalPoints),
           mainPrice,
@@ -2817,7 +2877,7 @@
         renderAll();
         if (navigate) {
           navigateTo('calculator');
-          showToast(isEn() ? `UC Package Selected: ${tier.label}` : `تم اختيار باقة الشدات: ${tier.label}`, '🪙');
+          showToast(isEn() ? `UC Package Selected: ${tier.labelEn || tier.label}` : `تم اختيار باقة الشدات: ${tier.label}`, '🪙');
         }
       }
 
@@ -2825,7 +2885,7 @@
         if (state.customUcTier && state.currency === 'UC') {
           return {
             title: isEn() ? (state.customUcTier.titleEn || state.customUcTier.title) : (state.customUcTier.title || `متفرقات فوري (${state.customUcTier.points})`),
-            pointsText: state.customUcTier.points,
+            pointsText: isEn() ? (state.customUcTier.pointsEn || state.customUcTier.points) : state.customUcTier.points,
             mainPrice: state.customUcTier.uc,
             altText: isEn() ? 'Ready-made UC Code Package (Midasbuy)' : 'باقة شدات جاهزة (أكواد Midasbuy)',
             payLabel: isEn() ? 'PUBG UC Codes' : 'أكواد شدات ببجي (UC)'
@@ -2885,7 +2945,18 @@
           const limits = getServiceLimits(pkg.serviceKey, activeTiming);
           if (sel.qty > limits.max) sel.qty = limits.max;
           if (sel.qty < limits.min) sel.qty = limits.min;
-          const res = computeFor(pkg.serviceKey, activeTiming, sel.qty, state.currency);
+          const ucList = (UC_PACKAGES_BY_SERVICE[pkg.serviceKey] && UC_PACKAGES_BY_SERVICE[pkg.serviceKey][activeTiming]) || [];
+          const isUcCardMode = state.currency === 'UC' && ucList.length > 0;
+          const cardDisplayCurr = (pkg.serviceKey === 'homepop' && state.currency === 'UC')
+            ? (state.lastCashCurrency || 'USDT')
+            : state.currency;
+          const res = computeFor(pkg.serviceKey, activeTiming, sel.qty, cardDisplayCurr);
+          const summaryQtyText = isUcCardMode
+            ? (isEn() ? 'Ready UC Packages' : 'باقات شدات جاهزة')
+            : res.qtyLabel;
+          const summaryPriceText = isUcCardMode
+            ? ucList[0].uc
+            : res.mainPrice;
           const isOpen = state.openPkgId === pkg.id;
           const isGahfala = activeTiming === 'gahfala';
 
@@ -2896,7 +2967,7 @@
                 ? (val * 50 >= 1000 ? `${(val * 50) / 1000}M` : `${val * 50}K`)
               : (pkg.serviceKey === 'mixed45' || pkg.serviceKey === 'personal50' || pkg.serviceKey === 'anylevel')
                 ? (val * 100 >= 1000 ? `${(val * 100) / 1000}M` : `${val * 100}K`)
-                : `${val} ${val === 1 ? cfg.unitSingular : cfg.unitPlural}`;
+                : formatUnitLabel(pkg.serviceKey, val);
             const active = sel.qty === val;
             return `<button type="button" data-pkg-preset="${pkg.id}" data-val="${val}" class="rounded-lg border px-2.5 py-1 text-[11px] font-bold transition ${
               active ? 'border-sky-500 bg-sky-600 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-sky-400'
@@ -2922,12 +2993,12 @@
                         !isGahfala
                           ? 'border-sky-300 bg-sky-50 text-sky-700'
                           : 'border-sky-200/80 bg-sky-50/70 text-sky-600'
-                      }">⚡ فوري</span>
+                      }">${isEn() ? '⚡ Instant' : '⚡ فوري'}</span>
                       ${pkg.supportsGahfala ? `<span class="rounded-full border px-2 py-0.5 text-[10px] font-extrabold ${
                         isGahfala
                           ? 'border-rose-300 bg-rose-50 text-rose-700'
                           : 'border-rose-200/80 bg-rose-50/70 text-rose-600'
-                      }">🔥 جحفلة</span>` : ''}
+                      }">${isEn() ? '🔥 Snipe' : '🔥 جحفلة'}</span>` : ''}
                       ${pkg.serviceKey === 'homepop' ? `<span class="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-extrabold text-amber-700">${isEn() ? '🔥 Snipe: Soon' : '🔥 جحفلة: قريباً'}</span>` : ''}
                     </div>
                     <h3 class="text-base font-black text-slate-900 leading-snug">${tr(pkg.title)}</h3>
@@ -2957,7 +3028,7 @@
                 <div class="${isOpen ? '' : 'hidden'} mt-4 space-y-3.5 rounded-2xl border border-slate-200 bg-slate-50 p-4">
                   ${pkg.supportsGahfala ? `
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                      <span class="text-xs font-extrabold text-slate-700">نوع التنفيذ:</span>
+                      <span class="text-xs font-extrabold text-slate-700">${isEn() ? 'Delivery Timing:' : 'نوع التنفيذ:'}</span>
                       <div class="inline-flex rounded-xl border border-slate-200 bg-white p-1">
                         <button type="button" data-pkg-timing="${pkg.id}" data-timing="instant"
                                 class="rounded-lg px-3 py-1 text-xs font-extrabold transition ${!isGahfala ? 'bg-sky-600 text-white' : 'text-slate-500 hover:text-slate-900'}">${isEn() ? '⚡ Instant' : '⚡ فوري'}</button>
@@ -2973,66 +3044,73 @@
                     ` : ''}
                   ` : ''}
 
-                  <!-- Stepper -->
-                  <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3">
-                    <button type="button" data-pkg-dec="${pkg.id}" aria-label="تقليل"
-                            class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-800 hover:border-sky-500 transition">
-                      <i data-lucide="minus" class="h-4 w-4"></i>
-                    </button>
-                    <div class="text-center">
-                      <div data-pkg-step-qty="${pkg.id}" class="text-lg font-black text-slate-900">${res.qtyLabel}</div>
-                      <div data-pkg-step-pts="${pkg.id}" class="text-[11px] font-bold text-sky-600">${res.pointsText}</div>
-                    </div>
-                    <button type="button" data-pkg-inc="${pkg.id}" aria-label="زيادة"
-                            class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-800 hover:border-sky-500 transition">
-                      <i data-lucide="plus" class="h-4 w-4"></i>
-                    </button>
-                  </div>
-
-                  <!-- Range Slider / Wheel -->
-                  <div>
-                    <input type="range" data-pkg-slider="${pkg.id}" min="${limits.min}" max="${limits.max}" step="${limits.step}" value="${sel.qty}" class="w-full" />
-                  </div>
-
-                  <!-- Quick Presets -->
-                  <div class="flex flex-wrap gap-1.5">${presetBtnsHtml}</div>
-
-                  ${(() => {
-                    const ucList = (UC_PACKAGES_BY_SERVICE[pkg.serviceKey] && UC_PACKAGES_BY_SERVICE[pkg.serviceKey][activeTiming]) || [];
-                    if (!ucList.length) return '';
-                    const ucTitle = isEn()
-                      ? `🪙 Ready UC Code Packages (${isGahfala ? 'Snipe' : 'Instant'})`
-                      : `🪙 باقات أكواد الشدات الجاهزة (${isGahfala ? 'جحفلة' : 'فوري'})`;
-                    return `
-                      <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-2.5">
-                        <div class="mb-1.5 flex items-center justify-between gap-1 text-[11px] font-extrabold text-amber-800">
-                          <span>${ucTitle}</span>
-                          <span class="text-[10px] font-bold text-amber-600">${isEn() ? 'Tap to order' : 'اضغط للطلب'}</span>
-                        </div>
-                        <div class="flex flex-wrap gap-1.5">
-                          ${ucList.map((t, idx) => `
-                            <button type="button" data-pkg-uc-srv="${pkg.serviceKey}" data-pkg-uc-timing="${activeTiming}" data-pkg-uc-idx="${idx}"
-                                    class="rounded-lg border border-amber-300 bg-white px-2.5 py-1 text-[11px] font-extrabold text-amber-800 transition hover:bg-amber-100">
-                              ${t.label}
-                            </button>
-                          `).join('')}
-                        </div>
+                  ${!isUcCardMode ? `
+                    <!-- Stepper -->
+                    <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3">
+                      <button type="button" data-pkg-dec="${pkg.id}" aria-label="تقليل"
+                              class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-800 hover:border-sky-500 transition">
+                        <i data-lucide="minus" class="h-4 w-4"></i>
+                      </button>
+                      <div class="text-center">
+                        <div data-pkg-step-qty="${pkg.id}" class="text-lg font-black text-slate-900">${res.qtyLabel}</div>
+                        <div data-pkg-step-pts="${pkg.id}" class="text-[11px] font-bold text-sky-600">${res.pointsText}</div>
                       </div>
-                    `;
-                  })()}
-
-                  <!-- Alt Price & Direct Checkout CTA -->
-                  <div class="flex flex-col gap-2 border-t border-slate-200 pt-3">
-                    <div class="flex items-center justify-between text-xs">
-                      <span data-pkg-alt="${pkg.id}" class="text-slate-400">${res.altText}</span>
-                      <span data-pkg-footer-price="${pkg.id}" class="font-black ${isGahfala ? 'text-rose-600' : 'text-sky-600'}">${res.mainPrice}</span>
+                      <button type="button" data-pkg-inc="${pkg.id}" aria-label="زيادة"
+                              class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-800 hover:border-sky-500 transition">
+                        <i data-lucide="plus" class="h-4 w-4"></i>
+                      </button>
                     </div>
-                    <button type="button" data-pkg-order="${pkg.id}"
-                            class="flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-black text-white ${isGahfala ? 'btn-gahfala' : 'btn-primary'}">
-                      <i data-lucide="send" class="h-3.5 w-3.5"></i>
-                      <span>${isEn() ? 'Confirm Quantity & Order Now' : 'تأكيد الكمية وإتمام الطلب الآن'}</span>
-                    </button>
-                  </div>
+
+                    <!-- Range Slider / Wheel -->
+                    <div>
+                      <input type="range" data-pkg-slider="${pkg.id}" min="${limits.min}" max="${limits.max}" step="${limits.step}" value="${sel.qty}" class="w-full" />
+                    </div>
+
+                    <!-- Quick Presets -->
+                    <div class="flex flex-wrap gap-1.5">${presetBtnsHtml}</div>
+                  ` : ''}
+
+                  ${ucList.length ? `
+                    <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-2.5">
+                      <div class="mb-1.5 flex items-center justify-between gap-1 text-[11px] font-extrabold text-amber-800">
+                        <span>${isEn() ? `🪙 Ready UC Code Packages (${isGahfala ? 'Snipe' : 'Instant'})` : `🪙 باقات أكواد الشدات الجاهزة (${isGahfala ? 'جحفلة' : 'فوري'})`}</span>
+                        <span class="text-[10px] font-bold text-amber-600">${isEn() ? 'Tap to order' : 'اضغط للطلب'}</span>
+                      </div>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${ucList.map((t, idx) => `
+                          <button type="button" data-pkg-uc-srv="${pkg.serviceKey}" data-pkg-uc-timing="${activeTiming}" data-pkg-uc-idx="${idx}"
+                                  class="rounded-lg border border-amber-300 bg-white px-2.5 py-1.5 text-[11px] font-extrabold text-amber-800 transition hover:bg-amber-100">
+                            ${isEn() ? (t.labelEn || t.label) : t.label}
+                          </button>
+                        `).join('')}
+                      </div>
+                      ${isUcCardMode ? `
+                        <button type="button" data-pkg-uc-back="1"
+                                class="mt-2.5 inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-extrabold text-slate-700 hover:border-sky-500 hover:text-sky-700 transition">
+                          ${isEn() ? '↩️ Back to Cash / USDT Quantity' : '↩️ العودة لاختيار الكمية كاش / USDT'}
+                        </button>
+                      ` : ''}
+                    </div>
+                  ` : (pkg.serviceKey === 'homepop' && state.currency === 'UC' ? `
+                    <div class="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] font-bold text-amber-800">
+                      ${isEn() ? 'ℹ️ Home Popularity is available in Cash / USDT only (no UC packages).' : 'ℹ️ شعبية المنزل متاحة كاش / USDT فقط (بدون باقات شدات).'}
+                    </div>
+                  ` : '')}
+
+                  ${!isUcCardMode ? `
+                    <!-- Alt Price & Direct Checkout CTA -->
+                    <div class="flex flex-col gap-2 border-t border-slate-200 pt-3">
+                      <div class="flex items-center justify-between text-xs">
+                        <span data-pkg-alt="${pkg.id}" class="text-slate-400">${res.altText}</span>
+                        <span data-pkg-footer-price="${pkg.id}" class="font-black ${isGahfala ? 'text-rose-600' : 'text-sky-600'}">${res.mainPrice}</span>
+                      </div>
+                      <button type="button" data-pkg-order="${pkg.id}"
+                              class="flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-black text-white ${isGahfala ? 'btn-gahfala' : 'btn-primary'}">
+                        <i data-lucide="send" class="h-3.5 w-3.5"></i>
+                        <span>${isEn() ? 'Confirm Quantity & Order Now' : 'تأكيد الكمية وإتمام الطلب الآن'}</span>
+                      </button>
+                    </div>
+                  ` : ''}
                 </div>
               </div>
             </div>
@@ -3137,9 +3215,12 @@
             state.service = pkg.serviceKey;
             state.timing = activeTiming;
             state.qty = sel.qty;
-            renderCalculator();
+            if (pkg.serviceKey === 'homepop' && state.currency === 'UC') {
+              state.currency = state.lastCashCurrency || 'USDT';
+            }
+            renderAll();
             navigateTo('calculator');
-            showToast(`تم تجهيز طلبك: ${pkg.title}`, '🎯');
+            showToast(isEn() ? `Order prepared: ${tr(pkg.title)}` : `تم تجهيز طلبك: ${pkg.title}`, '🎯');
           });
         });
 
@@ -3153,6 +3234,9 @@
             if (tier) selectUcPackage(srv, timing, tier, true);
           });
         });
+        grid.querySelectorAll('[data-pkg-uc-back]').forEach(btn => {
+          btn.addEventListener('click', () => setCurrency(state.lastCashCurrency || 'USDT'));
+        });
 
         if (window.lucide) window.lucide.createIcons();
       }
@@ -3162,7 +3246,7 @@
         container.innerHTML = UC_DIRECT_TIERS.map((t, idx) => `
           <button type="button" data-uc-idx="${idx}"
                   class="rounded-xl border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800 transition hover:bg-amber-100">
-            ${t.label}
+            ${isEn() ? (t.labelEn || t.label) : t.label}
           </button>
         `).join('');
 
@@ -3175,6 +3259,11 @@
       }
 
       function renderCalculator() {
+        if (state.service === 'homepop' && state.currency === 'UC') {
+          state.currency = state.lastCashCurrency || 'USDT';
+          state.customUcTier = null;
+          renderCurrencyControls();
+        }
         const cfg = SERVICE_CONFIG[state.service];
         const limits = getServiceLimits(state.service, state.timing);
         if (state.qty < limits.min) state.qty = limits.min;
@@ -3213,12 +3302,13 @@
         slider.step = limits.step;
         slider.value = state.qty;
 
+        const totalPrefix = isEn() ? 'Total: ' : 'إجمالي: ';
         if (state.service === 'chicken') {
           const chkK = cfg.stepsK[Math.min(Math.max(state.qty, 0), cfg.stepsK.length - 1)];
-          document.getElementById('slider-min-label').textContent = '5K فراخ';
-          document.getElementById('slider-max-label').textContent = '80K (الحد اليومي)';
-          document.getElementById('qty-display').textContent = `${chkK}K فراخ`;
-          document.getElementById('pop-total-display').textContent = 'إجمالي: ' + formatPoints(chkK * 1000);
+          document.getElementById('slider-min-label').textContent = isEn() ? '5K Chicken' : '5K فراخ';
+          document.getElementById('slider-max-label').textContent = isEn() ? '80K (Daily Limit)' : '80K (الحد اليومي)';
+          document.getElementById('qty-display').textContent = isEn() ? `${chkK}K Chicken` : `${chkK}K فراخ`;
+          document.getElementById('pop-total-display').textContent = totalPrefix + formatPoints(chkK * 1000);
         } else {
           if (state.service === 'homepop') {
             document.getElementById('slider-min-label').textContent = '50K';
@@ -3227,8 +3317,8 @@
             document.getElementById('slider-min-label').textContent = '50K';
             document.getElementById('slider-max-label').textContent = `${(limits.max * 100) / 1000}M`;
           } else {
-            document.getElementById('slider-min-label').textContent = `${limits.min} ${cfg.unitSingular}`;
-            document.getElementById('slider-max-label').textContent = `${limits.max} ${cfg.unitPlural}`;
+            document.getElementById('slider-min-label').textContent = formatUnitLabel(state.service, limits.min);
+            document.getElementById('slider-max-label').textContent = formatUnitLabel(state.service, limits.max);
           }
           if (state.service === 'homepop') {
             const totalK = state.qty * 50;
@@ -3239,9 +3329,9 @@
             const totalK = Math.round(state.qty * 100);
             document.getElementById('qty-display').textContent = totalK >= 1000 ? `${+(totalK / 1000).toFixed(2)}M ${isEn() ? 'Pop' : 'شعبية'}` : `${totalK}K ${isEn() ? 'Pop' : 'شعبية'}`;
           } else {
-            document.getElementById('qty-display').textContent = `${state.qty} ${state.qty === 1 ? cfg.unitSingular : cfg.unitPlural}`;
+            document.getElementById('qty-display').textContent = formatUnitLabel(state.service, state.qty);
           }
-          document.getElementById('pop-total-display').textContent = 'إجمالي: ' + formatPoints(state.qty * cfg.unitPoints);
+          document.getElementById('pop-total-display').textContent = totalPrefix + formatPoints(state.qty * cfg.unitPoints);
         }
 
         const presetsEl = document.getElementById('qty-presets');
@@ -3252,7 +3342,7 @@
               ? (val * 50 >= 1000 ? `${(val * 50) / 1000}M` : `${val * 50}K`)
             : (state.service === 'mixed45' || state.service === 'personal50' || state.service === 'anylevel')
               ? (val * 100 >= 1000 ? `${(val * 100) / 1000}M` : `${val * 100}K`)
-              : `${val} ${val === 1 ? cfg.unitSingular : cfg.unitPlural}`;
+              : formatUnitLabel(state.service, val);
           const active = state.qty === val && !state.customUcTier;
           return `<button type="button" data-preset="${val}" class="rounded-lg border px-3 py-1 text-xs font-bold transition ${
             active ? 'border-sky-500 bg-sky-600 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-sky-400'
@@ -3271,9 +3361,38 @@
         const ucWrap = document.getElementById('calc-uc-packages-wrap');
         const ucBox = document.getElementById('calc-uc-packages');
         const ucTitleEl = document.getElementById('calc-uc-packages-title');
+        const stdControls = document.getElementById('calc-standard-qty-controls');
+        const ucBanner = document.getElementById('calc-uc-active-banner');
+        const timingKey = state.service === 'chicken' ? 'instant' : state.timing;
+        const ucList = (UC_PACKAGES_BY_SERVICE[state.service] && UC_PACKAGES_BY_SERVICE[state.service][timingKey]) || [];
+
+        // If user is in UC currency mode on a UC-supported service, enforce ready-made UC package mode (no slider!)
+        if (state.currency === 'UC' && ucList.length) {
+          const validCurrent = state.customUcTier && ucList.some(t => t.id === state.customUcTier.id);
+          if (!validCurrent) {
+            state.customUcTier = { ...ucList[0], service: state.service, timing: timingKey };
+          }
+        } else if (state.currency !== 'UC') {
+          state.customUcTier = null;
+        }
+
+        const isUcPackageActive = Boolean(state.currency === 'UC' && state.customUcTier && ucList.length);
+        if (stdControls) stdControls.classList.toggle('hidden', isUcPackageActive);
+        if (ucBanner) {
+          ucBanner.classList.toggle('hidden', !isUcPackageActive);
+          if (isUcPackageActive) {
+            const kickerEl = document.getElementById('calc-uc-active-kicker');
+            const titleEl = document.getElementById('calc-uc-active-title');
+            const ptsEl = document.getElementById('calc-uc-active-points');
+            const undoLbl = document.getElementById('calc-uc-undo-label');
+            if (kickerEl) kickerEl.textContent = isEn() ? '🪙 Active Ready-Made UC Package' : '🪙 باقة شدات جاهزة مفعّلة';
+            if (titleEl) titleEl.textContent = isEn() ? (state.customUcTier.labelEn || state.customUcTier.label) : state.customUcTier.label;
+            if (ptsEl) ptsEl.textContent = isEn() ? (state.customUcTier.pointsEn || state.customUcTier.points) : state.customUcTier.points;
+            if (undoLbl) undoLbl.textContent = isEn() ? '↩️ Undo / Back to Custom Quantity' : '↩️ تراجع / العودة للكميات العادية';
+          }
+        }
+
         if (ucWrap && ucBox) {
-          const timingKey = state.service === 'chicken' ? 'instant' : state.timing;
-          const ucList = (UC_PACKAGES_BY_SERVICE[state.service] && UC_PACKAGES_BY_SERVICE[state.service][timingKey]) || [];
           if (ucList.length) {
             ucWrap.classList.remove('hidden');
             if (ucTitleEl) {
@@ -3282,12 +3401,12 @@
                 : `🪙 باقات أكواد الشدات الجاهزة (${timingKey === 'gahfala' ? 'جحفلة' : 'فوري'})`;
             }
             ucBox.innerHTML = ucList.map((t, idx) => {
-              const isSelected = state.currency === 'UC' && state.customUcTier && state.customUcTier.id === t.id;
+              const isSelected = isUcPackageActive && state.customUcTier && state.customUcTier.id === t.id;
               return `<button type="button" data-calc-uc-idx="${idx}" class="rounded-lg border px-2.5 py-1.5 text-[11px] font-extrabold transition ${
                 isSelected
                   ? 'border-amber-600 bg-amber-500 text-white shadow-sm'
                   : 'border-amber-300 bg-white text-amber-800 hover:bg-amber-100'
-              }">${t.label}</button>`;
+              }">${isEn() ? (t.labelEn || t.label) : t.label}</button>`;
             }).join('');
             ucBox.querySelectorAll('[data-calc-uc-idx]').forEach(btn => {
               btn.addEventListener('click', () => {
@@ -3302,8 +3421,9 @@
         }
 
         document.querySelectorAll('.pay-btn').forEach(btn => {
+          const isUcBlocked = btn.dataset.pay === 'UC' && state.service === 'homepop';
           const active = btn.dataset.pay === state.currency;
-          btn.className = 'pay-btn flex items-center justify-between rounded-xl border p-3 text-right transition ' + (active
+          btn.className = 'pay-btn flex items-center justify-between rounded-xl border p-3 text-right transition ' + (isUcBlocked ? 'hidden ' : '') + (active
             ? 'border-sky-500 bg-sky-50 text-slate-900 shadow-sm'
             : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300');
         });
@@ -3378,8 +3498,16 @@
       }
 
       function setCurrency(curr) {
+        if (curr === 'UC' && (state.view === 'homepop' || (state.view === 'calculator' && state.service === 'homepop'))) {
+          renderCurrencyControls();
+          showToast(isEn() ? 'Home Popularity is Cash / USDT only (no UC packages).' : 'شعبية المنزل متاحة كاش / USDT فقط (بدون باقات شدات).', 'ℹ️');
+          return;
+        }
+        if (curr !== 'UC') {
+          state.lastCashCurrency = curr;
+          state.customUcTier = null;
+        }
         state.currency = curr;
-        if (curr !== 'UC') state.customUcTier = null;
         try { localStorage.setItem('gyp_currency_v2', curr); } catch (e) {}
         renderAll();
       }
@@ -3392,7 +3520,8 @@
         if (homepopInlineQty < cfg.min) homepopInlineQty = cfg.min;
         if (homepopInlineQty > cfg.max) homepopInlineQty = cfg.max;
         slider.value = homepopInlineQty;
-        const res = computeFor('homepop', 'instant', homepopInlineQty, state.currency);
+        const hpCurr = state.currency === 'UC' ? (state.lastCashCurrency || 'USDT') : state.currency;
+        const res = computeFor('homepop', 'instant', homepopInlineQty, hpCurr);
         const qtyEl = document.getElementById('hp-inline-qty');
         const ptsEl = document.getElementById('hp-inline-points');
         const prcEl = document.getElementById('hp-inline-price');
@@ -3483,7 +3612,7 @@
         renderCalculator();
         navigateTo('calculator');
         const k = SERVICE_CONFIG.chicken.stepsK[state.chickenInlineIdx];
-        showToast(`تم تجهيز طلب فراخ ${k}K (Level +45)`, '🍗');
+        showToast(isEn() ? `Chicken order prepared: ${k}K (Level +45)` : `تم تجهيز طلب فراخ ${k}K (Level +45)`, '🍗');
       });
 
       // Calculator Bindings
@@ -3492,14 +3621,35 @@
           state.customUcTier = null;
           state.service = btn.dataset.service;
           if (state.service === 'chicken' || state.service === 'homepop') state.timing = 'instant';
+          if (state.service === 'homepop' && state.currency === 'UC') {
+            state.currency = state.lastCashCurrency || 'USDT';
+            renderCurrencyControls();
+            showToast(isEn() ? 'Home Popularity is Cash / USDT only — switched to ' + state.currency : 'شعبية المنزل متاحة كاش / USDT فقط — تم التحويل إلى ' + state.currency, 'ℹ️');
+          }
           state.qty = SERVICE_CONFIG[state.service].presets[0];
           renderCalculator();
         });
       });
+
+      const calcUcUndoBtn = document.getElementById('calc-uc-undo-btn');
+      if (calcUcUndoBtn) {
+        calcUcUndoBtn.addEventListener('click', () => {
+          state.customUcTier = null;
+          setCurrency(state.lastCashCurrency || 'USDT');
+          showToast(isEn() ? 'Returned to custom quantity mode' : 'تم التراجع والعودة لاختيار الكمية العادية', '↩️');
+        });
+      }
+      const chkUcBackBtn = document.getElementById('chk-uc-back-btn');
+      if (chkUcBackBtn) {
+        chkUcBackBtn.addEventListener('click', () => {
+          state.customUcTier = null;
+          setCurrency(state.lastCashCurrency || 'USDT');
+        });
+      }
       document.querySelectorAll('.timing-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           if (state.service === 'chicken' && btn.dataset.timing === 'gahfala') {
-            showToast('دعم الفراخ متاح للتنفيذ العادي فقط (1–5 ساعات) وليس لجحفلة آخر دقيقة', 'ℹ️');
+            showToast(isEn() ? 'Chicken support is for standard delivery only (1–5 hrs), not last-minute snipe.' : 'دعم الفراخ متاح للتنفيذ العادي فقط (1–5 ساعات) وليس لجحفلة آخر دقيقة', 'ℹ️');
             return;
           }
           if (state.service === 'homepop' && btn.dataset.timing === 'gahfala') {
@@ -3584,16 +3734,16 @@
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); showToast(successMsg || 'تم النسخ بنجاح!'); } catch (e) { showToast('تعذر النسخ التلقائي', '⚠️'); }
+        try { document.execCommand('copy'); showToast(successMsg || (isEn() ? 'Copied successfully!' : 'تم النسخ بنجاح!')); } catch (e) { showToast(isEn() ? 'Auto-copy failed' : 'تعذر النسخ التلقائي', '⚠️'); }
         document.body.removeChild(ta);
       }
 
       document.getElementById('copy-order-btn').addEventListener('click', () => {
         const text = document.getElementById('order-preview').textContent;
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast('تم نسخ تفاصيل الطلب بنجاح!')).catch(() => fallbackCopy(text, 'تم نسخ تفاصيل الطلب بنجاح!'));
+          const cpMsg = isEn() ? 'Order details copied!' : 'تم نسخ تفاصيل الطلب بنجاح!'; navigator.clipboard.writeText(text).then(() => showToast(cpMsg)).catch(() => fallbackCopy(text, cpMsg));
         } else {
-          fallbackCopy(text, 'تم نسخ تفاصيل الطلب بنجاح!');
+          fallbackCopy(text, isEn() ? 'Order details copied!' : 'تم نسخ تفاصيل الطلب بنجاح!');
         }
       });
 
@@ -3618,7 +3768,7 @@
         const msg = buildOrderMessage(calc);
         const url = `https://t.me/${TELEGRAM_USER}?text=${encodeURIComponent(msg)}`;
         window.open(url, '_blank', 'noopener,noreferrer');
-        showToast('جارٍ فتح تليجرام لإرسال طلبك إلى @GYP_Marketing', '🚀');
+        showToast(isEn() ? 'Opening Telegram to send your order to @GYP_Marketing' : 'جارٍ فتح تليجرام لإرسال طلبك إلى @GYP_Marketing', '🚀');
       });
 
       document.getElementById('send-whatsapp-btn').addEventListener('click', () => {
@@ -3627,17 +3777,17 @@
         const msg = buildOrderMessage(calc);
         const url = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`;
         window.open(url, '_blank', 'noopener,noreferrer');
-        showToast('جارٍ فتح واتساب لإرسال طلبك على 01023212313', '💬');
+        showToast(isEn() ? 'Opening WhatsApp to send your order to 01023212313' : 'جارٍ فتح واتساب لإرسال طلبك على 01023212313', '💬');
       });
 
       document.querySelectorAll('[data-copy-wallet]').forEach(btn => {
         btn.addEventListener('click', () => {
           const num = btn.dataset.copyWallet;
-          const label = btn.dataset.copyLabel || 'رقم المحفظة';
+          const label = isEn() ? 'Payment ID' : (btn.dataset.copyLabel || 'رقم المحفظة');
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(num).then(() => showToast(`تم نسخ ${label}: ${num}`, '✅')).catch(() => fallbackCopy(num, `تم نسخ ${label}: ${num}`));
+            const cMsg = isEn() ? `Copied ${label}: ${num}` : `تم نسخ ${label}: ${num}`; navigator.clipboard.writeText(num).then(() => showToast(cMsg, '✅')).catch(() => fallbackCopy(num, cMsg));
           } else {
-            fallbackCopy(num, `تم نسخ ${label}: ${num}`);
+            fallbackCopy(num, isEn() ? `Copied ${label}: ${num}` : `تم نسخ ${label}: ${num}`);
           }
         });
       });
@@ -3708,9 +3858,11 @@
       if (hpOrder) {
         hpOrder.addEventListener('click', () => {
           state.customUcTier = null;
+          state.customUcTier = null;
           state.service = 'homepop';
           state.timing = 'instant';
           state.qty = homepopInlineQty;
+          if (state.currency === 'UC') state.currency = state.lastCashCurrency || 'USDT';
           renderCalculator();
           navigateTo('calculator');
         });
